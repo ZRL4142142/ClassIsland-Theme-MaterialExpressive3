@@ -1,0 +1,461 @@
+<!--
+  Material Expressive 3 — ClassIsland 主题
+  作者：ZRL4142142
+  许可：GPL-3.0（本主题的模板与动画部分改编自 ClassIsland 内置 Fluent 主题，© ClassIsland contributors）
+  仓库：https://github.com/ZRL4142142/ClassIsland-Theme-MaterialExpressive3
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:ClassIsland.Controls;assembly=ClassIsland"
+        xmlns:components="clr-namespace:ClassIsland.Controls.Components;assembly=ClassIsland"
+        xmlns:lessons="clr-namespace:ClassIsland.Core.Controls.LessonsControls;assembly=ClassIsland.Core"
+        xmlns:ci="http://classisland.tech/schemas/xaml/core"
+        xmlns:system="clr-namespace:System;assembly=System.Runtime"
+        xmlns:classIsland="clr-namespace:ClassIsland;assembly=ClassIsland">
+    <!-- 复用 ClassIsland 内置 Fluent 主题的布局与通知状态机，只在其上叠加 Material 3 Expressive 外观。 -->
+    <StyleInclude Source="avares://ClassIsland/XamlThemes/FluentTheme/Styles.axaml"/>
+
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ci:WidthDoubleToRectConverter x:Key="WidthDoubleToRectConverter"/>
+            <ci:SizeDoubleToCornerRadiusConverter x:Key="SizeDoubleToCornerRadiusConverter"/>
+            <ci:ColorToColorPickerBrushConverter x:Key="ColorToColorPickerBrushConverter"/>
+
+            <ResourceDictionary.ThemeDictionaries>
+                <!-- Material 3 baseline 紫色调 · 浅色 -->
+                <ResourceDictionary x:Key="Default">
+                    <!-- 表面层级 -->
+                    <SolidColorBrush x:Key="M3SurfaceBrush" Color="#FFFEF7FF"/>
+                    <SolidColorBrush x:Key="M3SurfaceContainerLowestBrush" Color="#FFFFFFFF"/>
+                    <SolidColorBrush x:Key="M3SurfaceContainerLowBrush" Color="#FFF7F2FA"/>
+                    <SolidColorBrush x:Key="M3SurfaceContainerBrush" Color="#FFF3EDF7"/>
+                    <SolidColorBrush x:Key="M3SurfaceContainerHighBrush" Color="#FFECE6F0"/>
+                    <SolidColorBrush x:Key="M3SurfaceContainerHighestBrush" Color="#FFE6E0E9"/>
+                    <SolidColorBrush x:Key="M3OnSurfaceBrush" Color="#FF1D1B20"/>
+                    <SolidColorBrush x:Key="M3OnSurfaceVariantBrush" Color="#FF49454F"/>
+                    <SolidColorBrush x:Key="M3OutlineBrush" Color="#FF79747E"/>
+                    <SolidColorBrush x:Key="M3OutlineVariantBrush" Color="#FFCAC4D0"/>
+                    <!-- 强调色容器 -->
+                    <SolidColorBrush x:Key="M3PrimaryContainerBrush" Color="#FFEADDFF"/>
+                    <SolidColorBrush x:Key="M3OnPrimaryContainerBrush" Color="#FF21005D"/>
+                    <SolidColorBrush x:Key="M3SecondaryContainerBrush" Color="#FFE8DEF8"/>
+                    <SolidColorBrush x:Key="M3OnSecondaryContainerBrush" Color="#FF1D192B"/>
+                    <SolidColorBrush x:Key="M3TertiaryContainerBrush" Color="#FFFFD8E4"/>
+                    <SolidColorBrush x:Key="M3OnTertiaryContainerBrush" Color="#FF31111D"/>
+                    <SolidColorBrush x:Key="M3ErrorBrush" Color="#FFB3261E"/>
+                    <SolidColorBrush x:Key="M3ErrorContainerBrush" Color="#FFF9DEDC"/>
+                    <SolidColorBrush x:Key="M3OnErrorContainerBrush" Color="#FF410E0B"/>
+
+                    <!-- Expressive：岛与通知遮罩的色调渐变 -->
+                    <LinearGradientBrush x:Key="M3IslandBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#FFF8F2FC" Offset="0"/>
+                        <GradientStop Color="#FFEFE8F4" Offset="0.5"/>
+                        <GradientStop Color="#FFE8E1EE" Offset="1"/>
+                    </LinearGradientBrush>
+                    <LinearGradientBrush x:Key="M3AlertBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#FFEADDFF" Offset="0"/>
+                        <GradientStop Color="#FFE8DEF8" Offset="0.55"/>
+                        <GradientStop Color="#FFFFD8E4" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3OnAlertBrush" Color="#FF21005D"/>
+                    <BoxShadows x:Key="M3IslandShadow">0 6 18 0 #2E6750A4</BoxShadows>
+
+                    <!-- Fluent 资源映射到 M3 表面与文字色 -->
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#FFFEF7FF"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="#FFF3EDF7"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorTertiaryBrush" Color="#FFECE6F0"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorQuarternaryBrush" Color="#FFE6E0E9"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorBaseAltBrush" Color="#FFF7F2FA"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorContentScrollBarBackgroundBrush" Color="#FFF3EDF7"/>
+                    <SolidColorBrush x:Key="LayerFillColorDefaultBrush" Color="#FFF7F2FA"/>
+                    <SolidColorBrush x:Key="LayerFillColorAltBrush" Color="#FFECE6F0"/>
+                    <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FFF7F2FA"/>
+                    <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FFECE6F0"/>
+                    <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#FFECE6F0"/>
+                    <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#FFF3EDF7"/>
+                    <SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="#FFF7F2FA"/>
+                    <SolidColorBrush x:Key="ControlFillColorDisabledBrush" Color="#1F1D1B20"/>
+                    <SolidColorBrush x:Key="ControlFillColorTransparentBrush" Color="#00000000"/>
+                    <SolidColorBrush x:Key="ControlFillColorInputActiveBrush" Color="#FFE6E0E9"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorSecondaryBrush" Color="#0F1D1B20"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorTertiaryBrush" Color="#141D1B20"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorQuarternaryBrush" Color="#1F1D1B20"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorDisabledBrush" Color="#00000000"/>
+                    <SolidColorBrush x:Key="ControlStrongFillColorDefaultBrush" Color="#FF49454F"/>
+                    <SolidColorBrush x:Key="ControlStrongFillColorDisabledBrush" Color="#611D1B20"/>
+                    <SolidColorBrush x:Key="ControlSolidFillColorDefaultBrush" Color="#FFE6E0E9"/>
+                    <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#FFCAC4D0"/>
+                    <SolidColorBrush x:Key="ControlStrokeColorSecondaryBrush" Color="#FFCAC4D0"/>
+                    <SolidColorBrush x:Key="ControlElevationBorderBrush" Color="#FFCAC4D0"/>
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#FFCAC4D0"/>
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultSolidBrush" Color="#FFCAC4D0"/>
+                    <SolidColorBrush x:Key="ControlStrongStrokeColorDefaultBrush" Color="#FF79747E"/>
+                    <SolidColorBrush x:Key="ControlStrongStrokeColorDisabledBrush" Color="#1F1D1B20"/>
+                    <SolidColorBrush x:Key="DividerStrokeColorDefaultBrush" Color="#FFCAC4D0"/>
+                    <SolidColorBrush x:Key="SurfaceStrokeColorDefaultBrush" Color="#FFCAC4D0"/>
+                    <SolidColorBrush x:Key="SurfaceStrokeColorFlyoutBrush" Color="#FFCAC4D0"/>
+                    <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FF1D1B20"/>
+                    <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#FF49454F"/>
+                    <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#FF79747E"/>
+                    <SolidColorBrush x:Key="TextFillColorDisabledBrush" Color="#611D1B20"/>
+                    <SolidColorBrush x:Key="TextFillColorInformativeSecondaryBrush" Color="#BF49454F"/>
+                    <SolidColorBrush x:Key="SystemFillColorSolidNeutralBackgroundBrush" Color="#FFECE6F0"/>
+                    <SolidColorBrush x:Key="SystemFillColorCriticalBrush" Color="#FFB3261E"/>
+                    <SolidColorBrush x:Key="SystemFillColorCriticalBackgroundBrush" Color="#FFF9DEDC"/>
+                    <SolidColorBrush x:Key="ListViewItemBackground" Color="#00000000"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#141D1B20"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#1F1D1B20"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#FFE8DEF8"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#FFDED3F0"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#FFD4C8EB"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPointerOverBrush" Color="#FF6750A4"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPressedBrush" Color="#FF6750A4"/>
+                </ResourceDictionary>
+
+                <!-- Material 3 baseline 紫色调 · 深色 -->
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="M3SurfaceBrush" Color="#FF141218"/>
+                    <SolidColorBrush x:Key="M3SurfaceContainerLowestBrush" Color="#FF0F0D13"/>
+                    <SolidColorBrush x:Key="M3SurfaceContainerLowBrush" Color="#FF1D1B20"/>
+                    <SolidColorBrush x:Key="M3SurfaceContainerBrush" Color="#FF211F26"/>
+                    <SolidColorBrush x:Key="M3SurfaceContainerHighBrush" Color="#FF2B2930"/>
+                    <SolidColorBrush x:Key="M3SurfaceContainerHighestBrush" Color="#FF36343B"/>
+                    <SolidColorBrush x:Key="M3OnSurfaceBrush" Color="#FFE6E0E9"/>
+                    <SolidColorBrush x:Key="M3OnSurfaceVariantBrush" Color="#FFCAC4D0"/>
+                    <SolidColorBrush x:Key="M3OutlineBrush" Color="#FF938F99"/>
+                    <SolidColorBrush x:Key="M3OutlineVariantBrush" Color="#FF49454F"/>
+                    <SolidColorBrush x:Key="M3PrimaryContainerBrush" Color="#FF4F378B"/>
+                    <SolidColorBrush x:Key="M3OnPrimaryContainerBrush" Color="#FFEADDFF"/>
+                    <SolidColorBrush x:Key="M3SecondaryContainerBrush" Color="#FF4A4458"/>
+                    <SolidColorBrush x:Key="M3OnSecondaryContainerBrush" Color="#FFE8DEF8"/>
+                    <SolidColorBrush x:Key="M3TertiaryContainerBrush" Color="#FF633B48"/>
+                    <SolidColorBrush x:Key="M3OnTertiaryContainerBrush" Color="#FFFFD8E4"/>
+                    <SolidColorBrush x:Key="M3ErrorBrush" Color="#FFF2B8B5"/>
+                    <SolidColorBrush x:Key="M3ErrorContainerBrush" Color="#FF8C1D18"/>
+                    <SolidColorBrush x:Key="M3OnErrorContainerBrush" Color="#FFF9DEDC"/>
+
+                    <LinearGradientBrush x:Key="M3IslandBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#FF23212A" Offset="0"/>
+                        <GradientStop Color="#FF26242C" Offset="0.5"/>
+                        <GradientStop Color="#FF2B2930" Offset="1"/>
+                    </LinearGradientBrush>
+                    <LinearGradientBrush x:Key="M3AlertBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#FF4F378B" Offset="0"/>
+                        <GradientStop Color="#FF4A4458" Offset="0.55"/>
+                        <GradientStop Color="#FF633B48" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3OnAlertBrush" Color="#FFEADDFF"/>
+                    <BoxShadows x:Key="M3IslandShadow">0 6 18 0 #66000000</BoxShadows>
+
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#FF141218"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="#FF211F26"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorTertiaryBrush" Color="#FF2B2930"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorQuarternaryBrush" Color="#FF36343B"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorBaseAltBrush" Color="#FF1D1B20"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorContentScrollBarBackgroundBrush" Color="#FF211F26"/>
+                    <SolidColorBrush x:Key="LayerFillColorDefaultBrush" Color="#FF1D1B20"/>
+                    <SolidColorBrush x:Key="LayerFillColorAltBrush" Color="#FF2B2930"/>
+                    <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FF1D1B20"/>
+                    <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FF2B2930"/>
+                    <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#FF2B2930"/>
+                    <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#FF211F26"/>
+                    <SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="#FF1D1B20"/>
+                    <SolidColorBrush x:Key="ControlFillColorDisabledBrush" Color="#1FE6E0E9"/>
+                    <SolidColorBrush x:Key="ControlFillColorTransparentBrush" Color="#00000000"/>
+                    <SolidColorBrush x:Key="ControlFillColorInputActiveBrush" Color="#FF36343B"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorSecondaryBrush" Color="#14E6E0E9"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorTertiaryBrush" Color="#1FE6E0E9"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorQuarternaryBrush" Color="#2EE6E0E9"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorDisabledBrush" Color="#00000000"/>
+                    <SolidColorBrush x:Key="ControlStrongFillColorDefaultBrush" Color="#FFCAC4D0"/>
+                    <SolidColorBrush x:Key="ControlStrongFillColorDisabledBrush" Color="#61E6E0E9"/>
+                    <SolidColorBrush x:Key="ControlSolidFillColorDefaultBrush" Color="#FF36343B"/>
+                    <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#FF49454F"/>
+                    <SolidColorBrush x:Key="ControlStrokeColorSecondaryBrush" Color="#FF49454F"/>
+                    <SolidColorBrush x:Key="ControlElevationBorderBrush" Color="#FF49454F"/>
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#FF49454F"/>
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultSolidBrush" Color="#FF49454F"/>
+                    <SolidColorBrush x:Key="ControlStrongStrokeColorDefaultBrush" Color="#FF938F99"/>
+                    <SolidColorBrush x:Key="ControlStrongStrokeColorDisabledBrush" Color="#1FE6E0E9"/>
+                    <SolidColorBrush x:Key="DividerStrokeColorDefaultBrush" Color="#FF49454F"/>
+                    <SolidColorBrush x:Key="SurfaceStrokeColorDefaultBrush" Color="#FF49454F"/>
+                    <SolidColorBrush x:Key="SurfaceStrokeColorFlyoutBrush" Color="#FF49454F"/>
+                    <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FFE6E0E9"/>
+                    <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#FFCAC4D0"/>
+                    <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#FF938F99"/>
+                    <SolidColorBrush x:Key="TextFillColorDisabledBrush" Color="#61E6E0E9"/>
+                    <SolidColorBrush x:Key="TextFillColorInformativeSecondaryBrush" Color="#BFCAC4D0"/>
+                    <SolidColorBrush x:Key="SystemFillColorSolidNeutralBackgroundBrush" Color="#FF2B2930"/>
+                    <SolidColorBrush x:Key="SystemFillColorCriticalBrush" Color="#FFF2B8B5"/>
+                    <SolidColorBrush x:Key="SystemFillColorCriticalBackgroundBrush" Color="#FF8C1D18"/>
+                    <SolidColorBrush x:Key="ListViewItemBackground" Color="#00000000"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#14E6E0E9"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#1FE6E0E9"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#FF4A4458"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#FF5A5368"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#FF5F5873"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPointerOverBrush" Color="#FFD0BCFF"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPressedBrush" Color="#FFD0BCFF"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!-- 主界面岛背景：胶囊形 + 色调渐变 + 带主色倾向的柔和投影 -->
+    <Style Selector="Border.line-background">
+        <Style.Resources>
+            <ci:SizeDoubleToCornerRadiusConverter x:Key="SizeDoubleToCornerRadiusConverter"/>
+        </Style.Resources>
+        <Setter Property="Opacity" Value="{Binding $self.(ci:MainWindowStylesAssist.BackgroundOpacity), Mode=OneWay}"/>
+        <Setter Property="Background" Value="{DynamicResource M3IslandBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineVariantBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius"
+                Value="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=0.4}"/>
+        <Setter Property="BoxShadow" Value="{DynamicResource M3IslandShadow}"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine Border[(ci|MainWindowStylesAssist.IsCustomBackgroundColorEnabled)=True].line-background">
+        <Style.Resources>
+            <ci:ColorToColorPickerBrushConverter x:Key="ColorToColorPickerBrushConverter"/>
+        </Style.Resources>
+        <Setter Property="Background" Value="{Binding $self.(ci:MainWindowStylesAssist.BackgroundColor), Converter={StaticResource ColorToColorPickerBrushConverter}}"/>
+    </Style>
+
+    <!-- 主界面行：沿用 Fluent 的模板结构，但改成大圆角与 M3 Expressive 通知遮罩 -->
+    <Style Selector="controls|MainWindowLine">
+        <Style.Resources>
+            <ci:SolidColorBrushToColorConverter x:Key="SolidColorBrushToColorConverter"/>
+            <ci:WidthDoubleToRectConverter x:Key="WidthDoubleToRectConverter"/>
+            <ci:ColorToColorPickerBrushConverter x:Key="ColorToColorPickerBrushConverter"/>
+            <system:Double x:Key="IslandContainerHeight">40</system:Double>
+            <ci:SizeDoubleToCornerRadiusConverter x:Key="SizeDoubleToCornerRadiusConverter"/>
+            <ci:DoubleToThicknessMultiConverter x:Key="DoubleToThicknessMultiConverter"/>
+
+            <ControlTemplate x:Key="MainWindowLineFullControlTemplate" TargetType="controls:MainWindowLine">
+                <Grid ClipToBounds="False" x:Name="GridRoot" HorizontalAlignment="Stretch">
+                    <!-- Background -->
+                    <Border x:Name="BackgroundBorderWrapper"
+                            IsVisible="{Binding !$self.(ci:MainWindowStylesAssist.IsIslandSeperated)}">
+                        <Border x:Name="BackgroundBorder"
+                                Classes="docking line-background"
+                                Width="{Binding BackgroundWidth, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
+                                Height="{DynamicResource IslandContainerHeight}"/>
+                    </Border>
+                    <Border x:Name="BackgroundBorderOverlayMask"
+                            Classes="docking primaryColorZone"
+                            IsVisible="{Binding !$self.(ci:MainWindowStylesAssist.IsIslandSeperated)}"
+                            Opacity="0"
+                            VerticalAlignment="Stretch"
+                            CornerRadius="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=0.4}"
+                            ClipToBounds="True"
+                            Height="{DynamicResource IslandContainerHeight}"
+                            Width="{Binding BackgroundWidth, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}">
+                        <Border.Transitions>
+                            <Transitions>
+                                <BoxShadowsTransition Duration="0:0:0.1" Property="BoxShadow"/>
+                            </Transitions>
+                        </Border.Transitions>
+                    </Border>
+
+                    <Grid x:Name="ContentClipBorder" Classes="clip-host">
+                        <Panel Classes="animated-resize" ClipToBounds="False">
+                            <Grid x:Name="PART_GridWrapper" ClipToBounds="False"
+                                  Height="{DynamicResource IslandContainerHeight}"
+                                  Classes="docking">
+                                <Grid Height="{DynamicResource IslandContainerHeight}"
+                                      x:Name="GridContentRoot"
+                                      MinWidth="24"
+                                      Margin="16 0">
+                                    <ContentPresenter
+                                        Content="{Binding Content, RelativeSource={RelativeSource AncestorType=controls:MainWindowLine}}"/>
+                                </Grid>
+                                <!-- Overlay View -->
+                                <Grid x:Name="GridOverlay" ClipToBounds="False" Opacity="0">
+                                    <Border
+                                        Classes.line-background="{Binding $self.(ci:MainWindowStylesAssist.IsIslandSeperated)}"
+                                        IsHitTestVisible="False"
+                                        IsVisible="{Binding $self.(ci:MainWindowStylesAssist.IsIslandSeperated)}"/>
+                                    <Border ClipToBounds="True"
+                                            IsHitTestVisible="False"
+                                            CornerRadius="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=0.4}">
+                                        <Panel>
+                                            <!-- HACK: 为什么进度条拉伸了就缩不回去了😰 -->
+                                            <Canvas VerticalAlignment="Bottom"
+                                                    HorizontalAlignment="Stretch"
+                                                    x:Name="ProgressContainer"
+                                                    Height="{Binding #OverlayTimeProgressBar.Bounds.Height}">
+                                                <ProgressBar VerticalAlignment="Bottom"
+                                                             Maximum="1"
+                                                             Value="{Binding CountdownProgressValue, RelativeSource={RelativeSource AncestorType=controls:MainWindowLine}}"
+                                                             x:Name="OverlayTimeProgressBar"
+                                                             Width="{Binding #ProgressContainer.Bounds.Width, Mode=OneWay}"
+                                                             MinWidth="0">
+                                                    <ProgressBar.Transitions>
+                                                        <Transitions>
+                                                            <DoubleTransition Property="Value" Duration="0:0:0.05">
+                                                                <DoubleTransition.Easing>
+                                                                    <LinearEasing/>
+                                                                </DoubleTransition.Easing>
+                                                            </DoubleTransition>
+                                                        </Transitions>
+                                                    </ProgressBar.Transitions>
+                                                </ProgressBar>
+                                            </Canvas>
+                                            <ContentPresenter
+                                                MaxHeight="{DynamicResource IslandContainerHeight}"
+                                                Content="{Binding OverlayContent.Content, RelativeSource={RelativeSource AncestorType=controls:MainWindowLine}}"
+                                                ContentTemplate="{Binding OverlayContent.ContentTemplate, RelativeSource={RelativeSource AncestorType=controls:MainWindowLine}}"/>
+                                        </Panel>
+                                    </Border>
+                                </Grid>
+                                <!-- Mask -->
+                                <Border x:Name="OverlayMaskShadowRoot"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch"
+                                        IsVisible="{Binding !$self.(ci:MainWindowStylesAssist.MainWindowInEditMode)}"
+                                        CornerRadius="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=0.4}">
+                                    <Border x:Name="OverlayMask"
+                                            TextElement.Foreground="{DynamicResource M3OnAlertBrush}"
+                                            CornerRadius="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=0.4}"
+                                            ClipToBounds="True"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            Height="{DynamicResource IslandContainerHeight}"
+                                            RenderTransformOrigin="{x:Static RelativePoint.Center}">
+                                        <Border.Transitions>
+                                            <Transitions>
+                                                <BoxShadowsTransition Duration="0:0:0.1" Property="BoxShadow"/>
+                                            </Transitions>
+                                        </Border.Transitions>
+                                        <Panel>
+                                            <controls:SlantedMaskControl x:Name="SlantedMaskControlSeperated"
+                                                                         Classes="mask-bg"
+                                                                         ClipToBounds="True"
+                                                                         RegionDurationMs="420"
+                                                                         StageStaggerMs="90"
+                                                                         Fill="{DynamicResource M3AlertBrush}"/>
+                                            <Border
+                                                TextElement.Foreground="{DynamicResource M3OnAlertBrush}"
+                                                Padding="16 0">
+                                                <ContentPresenter x:Name="OverlayMaskContent"
+                                                                  Opacity="0"
+                                                                  Content="{Binding MaskContent.Content, RelativeSource={RelativeSource AncestorType=controls:MainWindowLine}}"
+                                                                  ContentTemplate="{Binding MaskContent.ContentTemplate, RelativeSource={RelativeSource AncestorType=controls:MainWindowLine}}">
+                                                    <ContentPresenter.RenderTransform>
+                                                        <TransformGroup>
+                                                            <ScaleTransform/>
+                                                        </TransformGroup>
+                                                    </ContentPresenter.RenderTransform>
+                                                </ContentPresenter>
+                                            </Border>
+                                        </Panel>
+                                    </Border>
+                                </Border>
+                            </Grid>
+                        </Panel>
+                    </Grid>
+                </Grid>
+            </ControlTemplate>
+            <ControlTemplate x:Key="MainWindowLineMinControlTemplate" TargetType="controls:MainWindowLine">
+                <Grid ClipToBounds="False" x:Name="GridRoot" HorizontalAlignment="Stretch">
+                    <Border x:Name="BackgroundBorder"
+                            IsVisible="{Binding !$self.(ci:MainWindowStylesAssist.IsIslandSeperated)}"
+                            Classes="docking line-background"
+                            Width="{Binding BackgroundWidth, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
+                            Height="{DynamicResource IslandContainerHeight}"/>
+                    <Grid x:Name="ContentClipBorder" Classes="clip-host">
+                        <Panel Classes="animated-resize" ClipToBounds="False">
+                            <Grid x:Name="PART_GridWrapper" ClipToBounds="False"
+                                  Height="{DynamicResource IslandContainerHeight}"
+                                  Classes="docking">
+                                <Grid Height="{DynamicResource IslandContainerHeight}"
+                                      x:Name="GridContentRoot"
+                                      MinWidth="24"
+                                      Margin="16 0">
+                                    <ContentPresenter
+                                        Content="{Binding Content, RelativeSource={RelativeSource AncestorType=controls:MainWindowLine}}"/>
+                                </Grid>
+                            </Grid>
+                        </Panel>
+                    </Grid>
+                </Grid>
+            </ControlTemplate>
+        </Style.Resources>
+
+        <Style Selector="^ ci|ComponentPresenter[IsRootComponent=True]">
+            <Setter Property="ContentTemplate">
+                <DataTemplate>
+                    <Panel>
+                        <ContentPresenter Content="{Binding}"/>
+                    </Panel>
+                </DataTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="^ ci|ComponentPresenter[IsRootComponent=True][(ci|MainWindowStylesAssist.IsIslandSeperated)=True]">
+            <Setter Property="ContentTemplate">
+                <DataTemplate>
+                    <Panel Margin="-2 0">
+                        <Border Classes="line-background"/>
+                        <Border ClipToBounds="True"
+                                MinWidth="40"
+                                CornerRadius="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=0.4}">
+                            <ContentPresenter Content="{Binding}"
+                                              Margin="16 0"/>
+                        </Border>
+                    </Panel>
+                </DataTemplate>
+            </Setter>
+        </Style>
+
+        <Setter Property="Template" Value="{StaticResource MainWindowLineFullControlTemplate}"/>
+
+        <!-- Expressive 弹性动效：宽度变化带回弹的减速曲线 -->
+        <Style Selector="^[(ci|ComponentPresenter.IsMainWindowLoaded)=True]">
+            <Setter Property="Transitions">
+                <Setter.Value>
+                    <Transitions>
+                        <DoubleTransition Property="Opacity" Duration="0:0:0.100"/>
+                        <DoubleTransition Property="BackgroundWidth" Duration="0:0:0.350" Easing="0.34, 1.56, 0.64, 1"/>
+                    </Transitions>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style Selector="^[IsNotificationEnabled=False]">
+            <Setter Property="Template" Value="{StaticResource MainWindowLineMinControlTemplate}"/>
+        </Style>
+    </Style>
+
+    <!-- Expressive 排版：时间加粗，日期半粗 -->
+    <Style Selector="controls|MainWindowLine components|ClockComponent TextBlock">
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine components|DateComponent TextBlock">
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- 倒计时进度条：更轻薄的 M3 指示条 -->
+    <Style Selector="controls|MainWindowLine /template/ ProgressBar#OverlayTimeProgressBar">
+        <Setter Property="Height" Value="3"/>
+        <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="Foreground" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine lessons|LessonControlExpanded#LessonControlExpandedRoot ProgressBar#ProgressBar">
+        <Setter Property="Height" Value="4"/>
+        <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="Foreground" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+    </Style>
+
+    <!-- 课表列表选中项：M3 胶囊容器 -->
+    <Style Selector="controls|MainWindowLine lessons|LessonsListBox ListBoxItem">
+        <Setter Property="CornerRadius" Value="20"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine lessons|LessonsListBox ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource M3SecondaryContainerBrush}"/>
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource M3OnSecondaryContainerBrush}"/>
+        <Setter Property="CornerRadius" Value="20"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine lessons|LessonsListBox ListBoxItem:selected /template/ Rectangle#SelectionIndicator">
+        <Setter Property="IsVisible" Value="False"/>
+    </Style>
+</Styles>
