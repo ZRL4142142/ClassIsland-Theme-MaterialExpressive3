@@ -10,12 +10,17 @@
 
 **下载**：[最新 Release](https://github.com/ZRL4142142/ClassIsland-Theme-MaterialExpressive3/releases/latest)
 
-主题由 **1 个基础主题 + 3 个可选叠加主题** 组成：
+主题由 **1 个基础主题 + 8 个可选叠加主题** 组成：
 
 | 主题 | 包名 | 作用 |
 | --- | --- | --- |
 | **Material Expressive 3**（基础） | `classisland.m3expressive.zip` | M3E 原版外观：胶囊岛、M3 紫色调、渐变通知遮罩、弹性动效 |
 | **M3 Expressive · 跟随主题色**（叠加） | `classisland.m3expressive.accent.zip` | 颜色自定义：岛着色、通知遮罩、选中项跟随 ClassIsland 的「主题色」 |
+| **M3 Expressive · 紫色配色**（叠加） | `classisland.m3expressive.palette.purple.zip` | 固定紫色配色（#6750A4） |
+| **M3 Expressive · 蓝色配色**（叠加） | `classisland.m3expressive.palette.blue.zip` | 固定蓝色配色（#0B57D0） |
+| **M3 Expressive · 绿色配色**（叠加） | `classisland.m3expressive.palette.green.zip` | 固定绿色配色（#2E7D32） |
+| **M3 Expressive · 橙色配色**（叠加） | `classisland.m3expressive.palette.orange.zip` | 固定橙色配色（#EF6C00） |
+| **M3 Expressive · 粉色配色**（叠加） | `classisland.m3expressive.palette.pink.zip` | 固定粉色配色（#C2185B） |
 | **M3 Expressive · 液态玻璃**（叠加） | `classisland.m3expressive.liquid.zip` | 把岛背景换成通透的液态玻璃（高光渐变 + 内发光描边） |
 | **M3 Expressive · 亚克力玻璃**（叠加） | `classisland.m3expressive.acrylic.zip` | 把岛背景换成偏乳白的磨砂亚克力玻璃 |
 
@@ -27,16 +32,26 @@
 - **M3 色调系统**：浅色 / 深色两套 Material 3 baseline 色板，跟随应用的明暗主题自动切换。
 - **胶囊形主界面岛**：圆角半径按「圆角半径」设置缩放（默认 8 → 20px 胶囊），分体主界面中的每个岛同样是胶囊形。
 - **色调渐变表面**：主界面岛使用表面容器色的柔和渐变，并配带主色倾向的投影。
-- **Expressive 通知遮罩**：通知出现时使用 primaryContainer → secondaryContainer → tertiaryContainer 的渐变遮罩。
+- **Expressive 通知遮罩**：通知出现时使用 primaryContainer → secondaryContainer → tertiaryContainer 的渐变遮罩，并带弹性缩放弹入 / 收起动效。
 - **弹性动效**：岛宽度变化使用带轻微回弹的缓动曲线。
-- **表达性排版**：时钟加粗、日期半粗；课程表选中项为 M3 胶囊。
+- **表达性排版**：时钟加粗并略微增加字距、日期半粗；倒计时与天气文字加半粗；课程表精选课名加粗；课程表选中项为 M3 胶囊。
+- **圆角进度条**：通知倒计时进度条与课程进度条改为 M3 胶囊形（4px 高、2px 圆角），轨道加粗到 2px。
 - **尊重应用设置**：强调色来源、背景不透明度、自定义背景色 / 前景色、自定义字号等设置都会继续生效。
 
-## 颜色自定义（叠加主题「跟随主题色」）
+## 颜色自定义（两种方式，选其一）
 
-1. 启用基础主题 **Material Expressive 3**。
-2. 再启用叠加主题 **M3 Expressive · 跟随主题色**。
-3. 打开 ClassIsland 的 **设置 → 外观 → 主题色来源**，选择「自定义颜色」并挑选任意颜色（或壁纸 / 系统主题色）。
+先启用基础主题 **Material Expressive 3**，再启用下面任意一个**配色叠加主题**（同一个主题系统下启用多个时，后加载的会覆盖先加载的）。
+
+### 方式 A：预设配色（推荐，对比度有保证）
+
+启用 **紫 / 蓝 / 绿 / 橙 / 粉** 任意一个配色叠加主题即可固定该配色。
+每个预设都会同时覆盖强调色画刷（进度条、选中项、岛着色、通知遮罩统一配色），
+文字色按 WCAG AA（≥ 4.5:1）计算并校验过。
+
+### 方式 B：跟随应用主题色
+
+启用 **M3 Expressive · 跟随主题色**，然后在 ClassIsland 的 **设置 → 外观 → 主题色来源**
+选择「自定义颜色」并挑选任意颜色（或壁纸 / 系统主题色）。
 
 启用后，以下部位会随主题色动态变化：
 
@@ -44,8 +59,9 @@
 - 通知遮罩的渐变与文字色（取自主题色的浅色 / 深色调）
 - 课程表选中项与列表选中状态
 
-> 颜色取自 FluentAvalonia 的 `SystemAccentColor*` 调色，对比度已尽量兼顾；
-> 若选择的极端颜色导致文字不易辨认，可换一个主题色或关闭「跟随主题色」叠加主题即可回到 M3E 原版紫色。
+> 方式 B 的颜色取自 FluentAvalonia 的 `SystemAccentColor*` 调色；对极亮 / 极暗的强调色，
+> 遮罩与选中项的文字对比度无法在纯 XAML 中自动计算，可能不如预设配色稳妥。
+> 若文字不易辨认，换用预设配色或关闭该叠加主题即可回到 M3E 原版紫色。
 
 ## 玻璃背景（叠加主题「液态玻璃」/「亚克力玻璃」）
 
@@ -124,6 +140,11 @@
 │   ├── manifest.yml
 │   ├── Styles.axaml
 │   └── banner.png
+├── palettes/                   5 个预设配色叠加主题
+│   ├── purple/  ├── blue/  ├── green/  ├── orange/  └── pink/
+│   │   ├── manifest.yml
+│   │   ├── Styles.axaml
+│   │   └── banner.png
 └── glass/
     ├── liquid/                 「液态玻璃」叠加主题
     │   ├── manifest.yml
@@ -144,6 +165,9 @@
 zip classisland.m3expressive.zip manifest.yml Styles.axaml banner.png README.md LICENSE
 # 叠加主题
 (cd accent && zip ../classisland.m3expressive.accent.zip manifest.yml Styles.axaml banner.png)
+for p in purple blue green orange pink; do
+  (cd palettes/$p && zip ../../classisland.m3expressive.palette.$p.zip manifest.yml Styles.axaml banner.png)
+done
 (cd glass/liquid && zip ../../classisland.m3expressive.liquid.zip manifest.yml Styles.axaml banner.png)
 (cd glass/acrylic && zip ../../classisland.m3expressive.acrylic.zip manifest.yml Styles.axaml banner.png)
 ```
@@ -152,6 +176,8 @@ zip classisland.m3expressive.zip manifest.yml Styles.axaml banner.png README.md 
 
 ## 变更记录
 
+- **v2.1.0.0**：新增 5 个预设配色叠加主题（紫 / 蓝 / 绿 / 橙 / 粉，文字对比度按 WCAG AA 校验）；
+  基础主题增加排版层次（时钟字距、倒计时 / 天气半粗、精选课名加粗）、通知遮罩弹性缩放动效、圆角进度条。
 - **v2.0.0.0**：新增三个可选叠加主题——「跟随主题色」（颜色自定义）、「液态玻璃」、「亚克力玻璃」；基础主题 M3E 外观保持不变。
 - **v1.1.0.0**：移除对仅 2.0.1+ 才有的 `MainWindowInEditMode` 附加属性的引用，兼容 ClassIsland 2.0.0.x。
 - **v1.0.0.0**：首个版本（ClassIsland 2.1.x）。

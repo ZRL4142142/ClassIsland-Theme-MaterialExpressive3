@@ -20,6 +20,10 @@
             <ci:WidthDoubleToRectConverter x:Key="WidthDoubleToRectConverter"/>
             <ci:SizeDoubleToCornerRadiusConverter x:Key="SizeDoubleToCornerRadiusConverter"/>
             <ci:ColorToColorPickerBrushConverter x:Key="ColorToColorPickerBrushConverter"/>
+            <!-- 圆角进度条资源 -->
+            <system:Double x:Key="ProgressBarTrackHeight">2</system:Double>
+            <system:Double x:Key="ProgressBarMinHeight">4</system:Double>
+            <CornerRadius x:Key="ProgressBarTrackCornerRadius">1</CornerRadius>
 
             <ResourceDictionary.ThemeDictionaries>
                 <!-- Material 3 baseline 紫色调 · 浅色 -->
@@ -294,6 +298,9 @@
                                             VerticalAlignment="Stretch"
                                             Height="{DynamicResource IslandContainerHeight}"
                                             RenderTransformOrigin="{x:Static RelativePoint.Center}">
+                                        <Border.RenderTransform>
+                                            <ScaleTransform/>
+                                        </Border.RenderTransform>
                                         <Border.Transitions>
                                             <Transitions>
                                                 <BoxShadowsTransition Duration="0:0:0.1" Property="BoxShadow"/>
@@ -405,20 +412,35 @@
     <!-- Expressive 排版：时间加粗，日期半粗 -->
     <Style Selector="controls|MainWindowLine components|ClockComponent TextBlock">
         <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="LetterSpacing" Value="0.4"/>
     </Style>
     <Style Selector="controls|MainWindowLine components|DateComponent TextBlock">
         <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
+    <Style Selector="controls|MainWindowLine components|CountDownComponent">
+        <Setter Property="TextElement.FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine components|WeatherComponent">
+        <Setter Property="TextElement.FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="controls|MainWindowLine lessons|LessonControlMinimized TextBlock">
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
 
-    <!-- 倒计时进度条：更轻薄的 M3 指示条 -->
+    <!-- 圆角进度条：M3 胶囊形指示条 -->
+    <Style Selector="controls|MainWindowLine ProgressBar">
+        <Setter Property="CornerRadius" Value="2"/>
+    </Style>
     <Style Selector="controls|MainWindowLine /template/ ProgressBar#OverlayTimeProgressBar">
-        <Setter Property="Height" Value="3"/>
+        <Setter Property="Height" Value="4"/>
         <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="CornerRadius" Value="2"/>
         <Setter Property="Foreground" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
     </Style>
     <Style Selector="controls|MainWindowLine lessons|LessonControlExpanded#LessonControlExpandedRoot ProgressBar#ProgressBar">
         <Setter Property="Height" Value="4"/>
         <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="CornerRadius" Value="2"/>
         <Setter Property="Foreground" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
     </Style>
 
@@ -432,5 +454,35 @@
     </Style>
     <Style Selector="controls|MainWindowLine lessons|LessonsListBox ListBoxItem:selected /template/ Rectangle#SelectionIndicator">
         <Setter Property="IsVisible" Value="False"/>
+    </Style>
+
+    <!-- Expressive 动效：通知遮罩的弹性弹入 / 收起 -->
+    <Style Selector="controls|MainWindowLine:mask-in /template/ Border#OverlayMask">
+        <Style.Animations>
+            <Animation Duration="0:0:0.55" FillMode="Both" Easing="0.22, 1.4, 0.36, 1">
+                <KeyFrame Cue="0%">
+                    <Setter Property="ScaleTransform.ScaleX" Value="0.90"/>
+                    <Setter Property="ScaleTransform.ScaleY" Value="0.90"/>
+                </KeyFrame>
+                <KeyFrame Cue="100%">
+                    <Setter Property="ScaleTransform.ScaleX" Value="1.0"/>
+                    <Setter Property="ScaleTransform.ScaleY" Value="1.0"/>
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+    <Style Selector="controls|MainWindowLine:mask-out /template/ Border#OverlayMask">
+        <Style.Animations>
+            <Animation Duration="0:0:0.22" FillMode="Both" Easing="0.4, 0, 0.2, 1">
+                <KeyFrame Cue="0%">
+                    <Setter Property="ScaleTransform.ScaleX" Value="1.0"/>
+                    <Setter Property="ScaleTransform.ScaleY" Value="1.0"/>
+                </KeyFrame>
+                <KeyFrame Cue="100%">
+                    <Setter Property="ScaleTransform.ScaleX" Value="0.96"/>
+                    <Setter Property="ScaleTransform.ScaleY" Value="0.96"/>
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
     </Style>
 </Styles>

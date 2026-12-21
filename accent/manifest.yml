@@ -1,7 +1,7 @@
 id: classisland.m3expressive.accent
 name: M3 Expressive · 跟随主题色
 description: 叠加主题：让 Material Expressive 3 的着色、通知遮罩与选中项跟随 ClassIsland 的主题色（可在设置中自定义强调色）。需先启用基础主题，并在其后加载。
-version: 2.0.0.0
+version: 2.1.0.0
 author: ZRL4142142
 url: https://github.com/ZRL4142142/ClassIsland-Theme-MaterialExpressive3
 banner: banner.png

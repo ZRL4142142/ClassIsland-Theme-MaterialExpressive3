@@ -1,0 +1,79 @@
+<!--
+  Material Expressive 3 · 粉色配色（叠加主题）
+  需在基础主题 classisland.m3expressive 之后启用。
+  固定使用 粉色（#C2185B）配色，并同步调整强调色画刷，使进度条、选中项与岛着色一致。
+  文字色对比度已按 WCAG AA（≥4.5:1）校验。
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <Color x:Key="SystemAccentColor">#C2185B</Color>
+                    <Color x:Key="SystemAccentColorLight1">#D35989</Color>
+                    <Color x:Key="SystemAccentColorLight2">#E497B5</Color>
+                    <Color x:Key="SystemAccentColorLight3">#F3D1DE</Color>
+                    <Color x:Key="SystemAccentColorDark1">#971347</Color>
+                    <Color x:Key="SystemAccentColorDark2">#6B0D32</Color>
+                    <Color x:Key="SystemAccentColorDark3">#440820</Color>
+                    <SolidColorBrush x:Key="M3AccentTintBrush" Color="#C2185B" Opacity="0.10"/>
+                    <SolidColorBrush x:Key="M3SelectedChipBrush" Color="#C2185B" Opacity="0.20"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#C2185B" Opacity="0.20"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#C2185B" Opacity="0.26"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#C2185B" Opacity="0.32"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPointerOverBrush" Color="#C2185B"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPressedBrush" Color="#C2185B"/>
+                    <LinearGradientBrush x:Key="M3AlertBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#F3D1DE" Offset="0"/>
+                        <GradientStop Color="#E497B5" Offset="0.55"/>
+                        <GradientStop Color="#D35989" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3OnAlertBrush" Color="#1D1B20"/>
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#C2185B"/>
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#971347"/>
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#6B0D32"/>
+                    <SolidColorBrush x:Key="AccentFillColorDisabledBrush" Color="#66C2185B"/>
+                    <SolidColorBrush x:Key="AccentFillColorSelectedTextBackgroundBrush" Color="#4DC2185B"/>
+                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#971347"/>
+                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#971347"/>
+                    <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#971347"/>
+                    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#FFFFFF"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <Color x:Key="SystemAccentColor">#C2185B</Color>
+                    <Color x:Key="SystemAccentColorLight1">#D35989</Color>
+                    <Color x:Key="SystemAccentColorLight2">#E497B5</Color>
+                    <Color x:Key="SystemAccentColorLight3">#F3D1DE</Color>
+                    <Color x:Key="SystemAccentColorDark1">#971347</Color>
+                    <Color x:Key="SystemAccentColorDark2">#6B0D32</Color>
+                    <Color x:Key="SystemAccentColorDark3">#440820</Color>
+                    <SolidColorBrush x:Key="M3AccentTintBrush" Color="#C2185B" Opacity="0.16"/>
+                    <SolidColorBrush x:Key="M3SelectedChipBrush" Color="#C2185B" Opacity="0.28"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#C2185B" Opacity="0.28"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#C2185B" Opacity="0.34"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#C2185B" Opacity="0.40"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPointerOverBrush" Color="#D35989"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPressedBrush" Color="#D35989"/>
+                    <LinearGradientBrush x:Key="M3AlertBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#440820" Offset="0"/>
+                        <GradientStop Color="#6B0D32" Offset="0.55"/>
+                        <GradientStop Color="#971347" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3OnAlertBrush" Color="#F3D1DE"/>
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#D35989"/>
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#E497B5"/>
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#C2185B"/>
+                    <SolidColorBrush x:Key="AccentFillColorDisabledBrush" Color="#66D35989"/>
+                    <SolidColorBrush x:Key="AccentFillColorSelectedTextBackgroundBrush" Color="#4DC2185B"/>
+                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#F3D1DE"/>
+                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#F3D1DE"/>
+                    <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#F3D1DE"/>
+                    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#1D1B20"/>
+                    <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#1D1B20"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+</Styles>
