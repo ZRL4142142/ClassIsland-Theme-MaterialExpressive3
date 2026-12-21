@@ -426,6 +426,24 @@
     <Style Selector="controls|MainWindowLine lessons|LessonControlMinimized TextBlock">
         <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
+    <Style Selector="controls|MainWindowLine components|ScheduleComponent TextBlock#EmptyPlaceholder">
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <!-- Expressive 动效：通知开关时内容与遮罩层淡入淡出的顺滑减速曲线 -->
+    <Style Selector="controls|MainWindowLine /template/ Grid#GridContentRoot">
+        <Setter Property="Transitions">
+            <Transitions>
+                <DoubleTransition Property="Opacity" Duration="0:0:0.28" Easing="0.2, 0, 0, 1"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="controls|MainWindowLine /template/ Grid#GridOverlay">
+        <Setter Property="Transitions">
+            <Transitions>
+                <DoubleTransition Property="Opacity" Duration="0:0:0.28" Easing="0.2, 0, 0, 1"/>
+            </Transitions>
+        </Setter>
+    </Style>
 
     <!-- 圆角进度条：M3 胶囊形指示条 -->
     <Style Selector="controls|MainWindowLine ProgressBar">
