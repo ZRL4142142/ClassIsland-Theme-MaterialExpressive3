@@ -174,6 +174,18 @@ done
 
 这与 ClassIsland「打包主题」功能以及主题市场下载包的结构一致。
 
+## 宣传素材与演示配置
+
+`promo/` 目录提供录制主题宣传片的素材：
+
+- 片头 `title-1920x1080.png`、片尾 `end-1920x1080.png`
+- 视频封面 16:9 `cover-16x9-1920x1080.png`、竖屏封面 9:16 `cover-9x16-1080x1920.png`
+- 演示课表档案 `Profile-Demo.json`、组件布局 `ComponentLayout-Demo.json`
+- 按当前时间生成演示配置的脚本 `generate_demo.py`（支持 `--restore` 恢复）
+
+详细使用方法见 [promo/README.md](promo/README.md)。
+也可以在最新 Release 页面下载 `m3-expressive3-promo-assets.zip`。
+
 ## 变更记录
 
 - **v2.1.0.0**：新增 5 个预设配色叠加主题（紫 / 蓝 / 绿 / 橙 / 粉，文字对比度按 WCAG AA 校验）；
