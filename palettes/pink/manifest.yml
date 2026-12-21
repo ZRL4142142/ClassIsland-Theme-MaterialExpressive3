@@ -1,7 +1,7 @@
 id: classisland.m3expressive.palette.pink
 name: M3 Expressive · 粉色配色
 description: 叠加主题：固定使用粉色配色（岛着色、通知遮罩、选中项与强调色画刷统一切换），文字对比度已按 WCAG AA 校验。需先启用 Material Expressive 3 基础主题，并在其后加载。
-version: 2.1.0.0
+version: 2.1.1.0
 author: ZRL4142142
 url: https://github.com/ZRL4142142/ClassIsland-Theme-MaterialExpressive3
 banner: banner.png

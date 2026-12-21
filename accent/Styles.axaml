@@ -12,6 +12,7 @@
                 <ResourceDictionary x:Key="Default">
                     <!-- 岛的强调色着色层 -->
                     <SolidColorBrush x:Key="M3AccentTintBrush" Color="{DynamicResource SystemAccentColor}" Opacity="0.10"/>
+                    <SolidColorBrush x:Key="ProgressBarForeground" Color="{DynamicResource SystemAccentColor}"/>
                     <!-- 课表选中项 -->
                     <SolidColorBrush x:Key="M3SelectedChipBrush" Color="{DynamicResource SystemAccentColor}" Opacity="0.20"/>
                     <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="{DynamicResource SystemAccentColor}" Opacity="0.20"/>
@@ -29,6 +30,7 @@
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="M3AccentTintBrush" Color="{DynamicResource SystemAccentColor}" Opacity="0.16"/>
+                    <SolidColorBrush x:Key="ProgressBarForeground" Color="{DynamicResource SystemAccentColorLight1}"/>
                     <SolidColorBrush x:Key="M3SelectedChipBrush" Color="{DynamicResource SystemAccentColor}" Opacity="0.28"/>
                     <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="{DynamicResource SystemAccentColor}" Opacity="0.28"/>
                     <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="{DynamicResource SystemAccentColor}" Opacity="0.34"/>

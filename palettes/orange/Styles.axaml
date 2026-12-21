@@ -31,6 +31,7 @@
                     </LinearGradientBrush>
                     <SolidColorBrush x:Key="M3OnAlertBrush" Color="#542600"/>
                     <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#EF6C00"/>
+                    <SolidColorBrush x:Key="ProgressBarForeground" Color="#EF6C00"/>
                     <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#BA5400"/>
                     <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#833B00"/>
                     <SolidColorBrush x:Key="AccentFillColorDisabledBrush" Color="#66EF6C00"/>
@@ -63,6 +64,7 @@
                     </LinearGradientBrush>
                     <SolidColorBrush x:Key="M3OnAlertBrush" Color="#FFFFFF"/>
                     <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#F39547"/>
+                    <SolidColorBrush x:Key="ProgressBarForeground" Color="#F39547"/>
                     <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#F8BD8C"/>
                     <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#EF6C00"/>
                     <SolidColorBrush x:Key="AccentFillColorDisabledBrush" Color="#66F39547"/>
