@@ -8,6 +8,8 @@
 
 作者：[ZRL4142142](https://github.com/ZRL4142142)
 
+**下载**：[最新 Release](https://github.com/ZRL4142142/ClassIsland-Theme-MaterialExpressive3/releases/latest) · `classisland.m3expressive.zip`
+
 ## 特性
 
 - **M3 色调系统**：浅色 / 深色两套 Material 3 baseline 色板，跟随应用的明暗主题自动切换。
@@ -20,8 +22,12 @@
 
 ## 兼容性
 
-- 面向 ClassIsland **2.1.x**（XAML 主题系统）。
-- 在 ClassIsland 2.1.2.1（Core 2.0.0.0）上实机验证：浅色主题、深色主题、分体主界面。
+- 面向 ClassIsland **2.0.0.0 及以上**（2.0.x 与 2.1.x 的 XAML 主题系统）。
+- 在 ClassIsland 2.1.2.1（ClassIsland Core 2.0.0.0 程序集）上实机验证：浅色主题、深色主题、分体主界面。
+- 2.0.x 兼容性：
+  - ClassIsland **2.0.4.0** 的主题相关代码（Fluent 模板、`MainWindowStylesAssist`、`XamlThemeService`）与 2.1.x 一致。
+  - ClassIsland **2.0.0.x** 缺少 `MainWindowStylesAssist.MainWindowInEditMode` 属性，自 v1.1.0.0 起主题已移除对该属性的引用，可直接加载。
+  - 2.0.x 未在本机实机运行验证（基于版本代码对比适配）；如遇到问题请开 issue。
 
 ## 安装
 
@@ -85,6 +91,11 @@ zip classisland.m3expressive.zip manifest.yml Styles.axaml banner.png README.md 
 ```
 
 这与 ClassIsland「打包主题」功能以及主题市场下载包的结构一致。
+
+## 变更记录
+
+- **v1.1.0.0**：移除对仅 2.0.1+ 才有的 `MainWindowInEditMode` 附加属性的引用，兼容 ClassIsland 2.0.0.x。
+- **v1.0.0.0**：首个版本（ClassIsland 2.1.x）。
 
 ## 许可与致谢
 

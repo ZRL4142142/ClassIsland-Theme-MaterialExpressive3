@@ -312,7 +312,6 @@
                                 <Border x:Name="OverlayMaskShadowRoot"
                                         HorizontalAlignment="Stretch"
                                         VerticalAlignment="Stretch"
-                                        IsVisible="{Binding !$self.(ci:MainWindowStylesAssist.MainWindowInEditMode)}"
                                         CornerRadius="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=0.4}">
                                     <Border x:Name="OverlayMask"
                                             TextElement.Foreground="{DynamicResource M3OnAlertBrush}"
