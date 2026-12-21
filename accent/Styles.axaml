@@ -1,0 +1,48 @@
+<!--
+  Material Expressive 3 · 跟随主题色（叠加主题）
+  需在基础主题 classisland.m3expressive 之后启用。
+  启用后，主界面岛的强调色着色、通知遮罩渐变、课表选中项等会跟随 ClassIsland 的
+  “主题色来源 / 强调色”设置动态变化（可在 设置 → 外观 中自定义颜色）。
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <!-- 岛的强调色着色层 -->
+                    <SolidColorBrush x:Key="M3AccentTintBrush" Color="{DynamicResource SystemAccentColor}" Opacity="0.10"/>
+                    <!-- 课表选中项 -->
+                    <SolidColorBrush x:Key="M3SelectedChipBrush" Color="{DynamicResource SystemAccentColor}" Opacity="0.20"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="{DynamicResource SystemAccentColor}" Opacity="0.20"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="{DynamicResource SystemAccentColor}" Opacity="0.26"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="{DynamicResource SystemAccentColor}" Opacity="0.32"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPointerOverBrush" Color="{DynamicResource SystemAccentColor}"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPressedBrush" Color="{DynamicResource SystemAccentColor}"/>
+                    <!-- 通知遮罩：由主题色的浅色调构成渐变 -->
+                    <LinearGradientBrush x:Key="M3AlertBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="{DynamicResource SystemAccentColorLight3}" Offset="0"/>
+                        <GradientStop Color="{DynamicResource SystemAccentColorLight2}" Offset="0.55"/>
+                        <GradientStop Color="{DynamicResource SystemAccentColorLight1}" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3OnAlertBrush" Color="{DynamicResource SystemAccentColorDark2}"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="M3AccentTintBrush" Color="{DynamicResource SystemAccentColor}" Opacity="0.16"/>
+                    <SolidColorBrush x:Key="M3SelectedChipBrush" Color="{DynamicResource SystemAccentColor}" Opacity="0.28"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="{DynamicResource SystemAccentColor}" Opacity="0.28"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="{DynamicResource SystemAccentColor}" Opacity="0.34"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="{DynamicResource SystemAccentColor}" Opacity="0.40"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPointerOverBrush" Color="{DynamicResource SystemAccentColor}"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPressedBrush" Color="{DynamicResource SystemAccentColor}"/>
+                    <LinearGradientBrush x:Key="M3AlertBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="{DynamicResource SystemAccentColorDark3}" Offset="0"/>
+                        <GradientStop Color="{DynamicResource SystemAccentColorDark2}" Offset="0.55"/>
+                        <GradientStop Color="{DynamicResource SystemAccentColorDark1}" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3OnAlertBrush" Color="{DynamicResource SystemAccentColorLight3}"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+</Styles>

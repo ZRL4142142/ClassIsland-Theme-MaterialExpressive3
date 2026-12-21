@@ -1,0 +1,40 @@
+<!--
+  Material Expressive 3 · 液态玻璃（叠加主题）
+  需在基础主题 classisland.m3expressive 之后启用。
+  说明：ClassIsland 普通模式下主窗口透明等级为 Transparent（逐像素透明，无系统背景模糊），
+  因此玻璃效果由半透明渐变 + 高光/内发光描边构成，桌面壁纸会透过岛体显示。
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <!-- 液态玻璃：明亮的顶部高光、通透的中部、底部反光 -->
+                    <LinearGradientBrush x:Key="M3IslandBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#F7FFFFFF" Offset="0"/>
+                        <GradientStop Color="#E6FFFFFF" Offset="0.28"/>
+                        <GradientStop Color="#CCF5F0FA" Offset="0.58"/>
+                        <GradientStop Color="#E6FFFFFF" Offset="0.86"/>
+                        <GradientStop Color="#F7FFFFFF" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3IslandBorderBrush" Color="#CCFFFFFF"/>
+                    <BoxShadows x:Key="M3IslandShadow">0 10 30 0 #1F6750A4, inset 0 1 0 0 #B3FFFFFF</BoxShadows>
+                    <SolidColorBrush x:Key="M3AccentTintBrush" Color="{DynamicResource SystemAccentColor}" Opacity="0.14"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <LinearGradientBrush x:Key="M3IslandBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#F73A3842" Offset="0"/>
+                        <GradientStop Color="#E62B2930" Offset="0.28"/>
+                        <GradientStop Color="#CC1F1D25" Offset="0.58"/>
+                        <GradientStop Color="#DB2B2930" Offset="0.86"/>
+                        <GradientStop Color="#F23A3842" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3IslandBorderBrush" Color="#59FFFFFF"/>
+                    <BoxShadows x:Key="M3IslandShadow">0 10 30 0 #66000000, inset 0 1 0 0 #4DFFFFFF</BoxShadows>
+                    <SolidColorBrush x:Key="M3AccentTintBrush" Color="{DynamicResource SystemAccentColor}" Opacity="0.20"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+</Styles>

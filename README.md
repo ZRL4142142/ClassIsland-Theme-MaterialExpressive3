@@ -2,31 +2,72 @@
 
 ![Banner](banner.png)
 
-一个为 [ClassIsland](https://github.com/ClassIsland/ClassIsland) 2.1 制作的
+一个为 [ClassIsland](https://github.com/ClassIsland/ClassIsland) 2.x 制作的
 **Material Design 3 Expressive** 风格 XAML 主题。以 M3 baseline 紫色调为基准，
 为主界面岛带来胶囊形状、色调渐变与弹性动效，并自动适配浅色 / 深色主题。
 
 作者：[ZRL4142142](https://github.com/ZRL4142142)
 
-**下载**：[最新 Release](https://github.com/ZRL4142142/ClassIsland-Theme-MaterialExpressive3/releases/latest) · `classisland.m3expressive.zip`
+**下载**：[最新 Release](https://github.com/ZRL4142142/ClassIsland-Theme-MaterialExpressive3/releases/latest)
 
-## 特性
+主题由 **1 个基础主题 + 3 个可选叠加主题** 组成：
+
+| 主题 | 包名 | 作用 |
+| --- | --- | --- |
+| **Material Expressive 3**（基础） | `classisland.m3expressive.zip` | M3E 原版外观：胶囊岛、M3 紫色调、渐变通知遮罩、弹性动效 |
+| **M3 Expressive · 跟随主题色**（叠加） | `classisland.m3expressive.accent.zip` | 颜色自定义：岛着色、通知遮罩、选中项跟随 ClassIsland 的「主题色」 |
+| **M3 Expressive · 液态玻璃**（叠加） | `classisland.m3expressive.liquid.zip` | 把岛背景换成通透的液态玻璃（高光渐变 + 内发光描边） |
+| **M3 Expressive · 亚克力玻璃**（叠加） | `classisland.m3expressive.acrylic.zip` | 把岛背景换成偏乳白的磨砂亚克力玻璃 |
+
+> **保留 M3E 原版外观**：基础主题 `classisland.m3expressive` 的 id、名称与紫色调外观保持不变；
+> 「跟随主题色」和玻璃效果都是独立的叠加主题，**只有在你启用它们时才会生效**。
+
+## 特性（基础主题）
 
 - **M3 色调系统**：浅色 / 深色两套 Material 3 baseline 色板，跟随应用的明暗主题自动切换。
 - **胶囊形主界面岛**：圆角半径按「圆角半径」设置缩放（默认 8 → 20px 胶囊），分体主界面中的每个岛同样是胶囊形。
 - **色调渐变表面**：主界面岛使用表面容器色的柔和渐变，并配带主色倾向的投影。
-- **Expressive 通知遮罩**：通知出现时使用 primaryContainer → secondaryContainer → tertiaryContainer 的渐变遮罩，文字使用对应的 onPrimaryContainer 色。
+- **Expressive 通知遮罩**：通知出现时使用 primaryContainer → secondaryContainer → tertiaryContainer 的渐变遮罩。
 - **弹性动效**：岛宽度变化使用带轻微回弹的缓动曲线。
-- **表达性排版**：时钟加粗、日期半粗；课程表选中项为 M3 胶囊（secondaryContainer）。
+- **表达性排版**：时钟加粗、日期半粗；课程表选中项为 M3 胶囊。
 - **尊重应用设置**：强调色来源、背景不透明度、自定义背景色 / 前景色、自定义字号等设置都会继续生效。
+
+## 颜色自定义（叠加主题「跟随主题色」）
+
+1. 启用基础主题 **Material Expressive 3**。
+2. 再启用叠加主题 **M3 Expressive · 跟随主题色**。
+3. 打开 ClassIsland 的 **设置 → 外观 → 主题色来源**，选择「自定义颜色」并挑选任意颜色（或壁纸 / 系统主题色）。
+
+启用后，以下部位会随主题色动态变化：
+
+- 主界面岛的强调色着色层
+- 通知遮罩的渐变与文字色（取自主题色的浅色 / 深色调）
+- 课程表选中项与列表选中状态
+
+> 颜色取自 FluentAvalonia 的 `SystemAccentColor*` 调色，对比度已尽量兼顾；
+> 若选择的极端颜色导致文字不易辨认，可换一个主题色或关闭「跟随主题色」叠加主题即可回到 M3E 原版紫色。
+
+## 玻璃背景（叠加主题「液态玻璃」/「亚克力玻璃」）
+
+1. 启用基础主题 **Material Expressive 3**。
+2. 再启用 **液态玻璃** 或 **亚克力玻璃** 之一（二选一，也可与「跟随主题色」同时启用）。
+
+- 玻璃透明程度由 ClassIsland 的 **背景不透明度**（`Opacity`，默认 0.5）控制，调低更通透。
+- 需要系统有窗口合成器（Windows 默认支持；Linux 需要 picom / xcompmgr / KWin 等合成器）才能看到桌面透过的效果。
+- 说明：ClassIsland 普通模式下主窗口透明等级为 `Transparent`（逐像素透明），**并不会对背景做系统级模糊**；
+  因此本主题的玻璃效果由半透明渐变、高光与内发光描边构成，桌面壁纸会透过岛体显示，但不会被模糊处理。
+  主题无法修改窗口的透明等级，这一点受应用限制。
+- 启用多个叠加主题时，加载顺序以主题页的排序为准：**基础主题必须在最前**，
+  颜色 / 玻璃叠加主题放在其后（后加载的会覆盖先加载的）。
 
 ## 兼容性
 
 - 面向 ClassIsland **2.0.0.0 及以上**（2.0.x 与 2.1.x 的 XAML 主题系统）。
-- 在 ClassIsland 2.1.2.1（ClassIsland Core 2.0.0.0 程序集）上实机验证：浅色主题、深色主题、分体主界面。
+- 在 ClassIsland 2.1.2.1（ClassIsland Core 2.0.0.0 程序集）上实机验证：浅色主题、深色主题、分体主界面、
+  跟随主题色、液态玻璃、亚克力玻璃。
 - 2.0.x 兼容性：
   - ClassIsland **2.0.4.0** 的主题相关代码（Fluent 模板、`MainWindowStylesAssist`、`XamlThemeService`）与 2.1.x 一致。
-  - ClassIsland **2.0.0.x** 缺少 `MainWindowStylesAssist.MainWindowInEditMode` 属性，自 v1.1.0.0 起主题已移除对该属性的引用，可直接加载。
+  - ClassIsland **2.0.0.x** 缺少 `MainWindowStylesAssist.MainWindowInEditMode` 属性，自 v1.1.0.0 起基础主题已移除对该属性的引用。
   - 2.0.x 未在本机实机运行验证（基于版本代码对比适配）；如遇到问题请开 issue。
 
 ## 安装
@@ -34,9 +75,10 @@
 ### 方式 A：zip 包自动安装（推荐）
 
 1. 关闭 ClassIsland。
-2. 把 `classisland.m3expressive.zip` 放进 ClassIsland 数据目录下的 `Cache/ThemePackages/` 文件夹。
-3. 启动 ClassIsland，应用会自动解压安装该主题。
-4. 打开 **设置 → 主题**，找到 **Material Expressive 3** 并打开开关；建议同时关闭其它主题。
+2. 把要用的 zip 放进 ClassIsland 数据目录下的 `Cache/ThemePackages/` 文件夹（可一次放多个）。
+3. 启动 ClassIsland，应用会自动解压安装这些主题。
+4. 打开 **设置 → 主题**，启用 **Material Expressive 3**；
+   需要颜色自定义 / 玻璃效果时，再按需启用对应的叠加主题（基础主题保持最前）。
 
 数据目录位置（取决于安装方式）：
 
@@ -51,21 +93,22 @@
 
 1. 关闭 ClassIsland。
 2. 在主题设置页点击「打开主题文件夹」（即 `Config/Themes/`）。
-3. 在其中新建 `classisland.m3expressive` 文件夹，把压缩包内的
-   `manifest.yml`、`Styles.axaml`、`banner.png` 放进去。
-4. 启动 ClassIsland → **设置 → 主题** 启用 **Material Expressive 3**。
+3. 为每个主题新建文件夹并把压缩包内容放进去，例如：
+   - `Config/Themes/classisland.m3expressive/` ← 基础主题（`manifest.yml`、`Styles.axaml`、`banner.png`）
+   - `Config/Themes/classisland.m3expressive.accent/` ← 跟随主题色
+   - `Config/Themes/classisland.m3expressive.liquid/` ← 液态玻璃
+   - `Config/Themes/classisland.m3expressive.acrylic/` ← 亚克力玻璃
+4. 启动 ClassIsland → **设置 → 主题** 启用需要的主题。
 
-> 提示：本主题通过 `avares://ClassIsland/XamlThemes/FluentTheme/Styles.axaml`
+> 提示：基础主题通过 `avares://ClassIsland/XamlThemes/FluentTheme/Styles.axaml`
 > 复用了 ClassIsland 内置 Fluent 主题的基础样式，因此可单独启用，无需同时启用 Fluent。
-> 若同时启用多个主题，加载顺序靠后的主题会覆盖靠前的；请让本主题保持在靠后位置。
+> 若同时启用多个主题，加载顺序靠后的主题会覆盖靠前的；请让基础主题保持在最前。
 
 ## 可调设置
 
-以下应用设置都会被主题尊重，可按喜好调整：
-
 - **应用主题**：浅色 / 深色 / 跟随系统。
-- **主题色来源**：强调色（`AccentFill*`）仍由应用动态生成，可自行选择颜色来源。
-- **背景不透明度**：控制岛的透明程度（`Settings.Opacity`，默认 0.5）。
+- **主题色来源**：强调色（`AccentFill*`）由应用动态生成；配合「跟随主题色」叠加主题还可影响岛与遮罩配色。
+- **背景不透明度**：控制岛的透明程度（默认 0.5）。
 - **圆角半径**：本主题会把该值按 1 / 0.4 放大，默认 8 即呈现完整胶囊。
 - **分体主界面**：开启后每个组件位于独立的胶囊岛中。
 - **自定义背景色 / 前景色、自定义字号**：继续覆盖主题配色。
@@ -73,27 +116,43 @@
 ## 文件结构
 
 ```text
-classisland.m3expressive/
-├── manifest.yml     主题清单（id、名称、版本、横幅等）
-├── Styles.axaml     主题样式（Avalonia Styles）
-├── banner.png       1920×350 主题横幅
-├── README.md
-└── LICENSE          GPL-3.0
+.
+├── manifest.yml                基础主题清单（classisland.m3expressive）
+├── Styles.axaml                基础主题样式
+├── banner.png
+├── accent/                     「跟随主题色」叠加主题
+│   ├── manifest.yml
+│   ├── Styles.axaml
+│   └── banner.png
+└── glass/
+    ├── liquid/                 「液态玻璃」叠加主题
+    │   ├── manifest.yml
+    │   ├── Styles.axaml
+    │   └── banner.png
+    └── acrylic/                「亚克力玻璃」叠加主题
+        ├── manifest.yml
+        ├── Styles.axaml
+        └── banner.png
 ```
 
 ## 打包
 
-将 `manifest.yml`、`Styles.axaml`、`banner.png`（以及可选的 `README.md`、`LICENSE`）
-放在压缩包**根目录**即可分发，例如：
+每个主题分别打成 zip，`manifest.yml`、`Styles.axaml`、`banner.png` 位于压缩包**根目录**：
 
 ```bash
+# 基础主题
 zip classisland.m3expressive.zip manifest.yml Styles.axaml banner.png README.md LICENSE
+# 叠加主题
+(cd accent && zip ../classisland.m3expressive.accent.zip manifest.yml Styles.axaml banner.png)
+(cd glass/liquid && zip ../../classisland.m3expressive.liquid.zip manifest.yml Styles.axaml banner.png)
+(cd glass/acrylic && zip ../../classisland.m3expressive.acrylic.zip manifest.yml Styles.axaml banner.png)
 ```
 
 这与 ClassIsland「打包主题」功能以及主题市场下载包的结构一致。
 
 ## 变更记录
 
+- **v2.0.0.0**：新增三个可选叠加主题——「跟随主题色」（颜色自定义）、「液态玻璃」、「亚克力玻璃」；基础主题 M3E 外观保持不变。
 - **v1.1.0.0**：移除对仅 2.0.1+ 才有的 `MainWindowInEditMode` 附加属性的引用，兼容 ClassIsland 2.0.0.x。
 - **v1.0.0.0**：首个版本（ClassIsland 2.1.x）。
 
@@ -102,4 +161,4 @@ zip classisland.m3expressive.zip manifest.yml Styles.axaml banner.png README.md 
 - 本主题以 **GPL-3.0** 许可发布。
 - 主界面行模板、遮罩动画等部分改编自 ClassIsland 内置 Fluent 主题
   （© ClassIsland contributors，GPL-3.0）。
-- 配色基于 Material Design 3 baseline 紫色调。
+- 配色基于 Material Design 3 baseline 紫色调；强调色取自 FluentAvalonia 的 `SystemAccentColor*` 资源。

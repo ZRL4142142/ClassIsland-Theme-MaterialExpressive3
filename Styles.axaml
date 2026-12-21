@@ -24,27 +24,11 @@
             <ResourceDictionary.ThemeDictionaries>
                 <!-- Material 3 baseline 紫色调 · 浅色 -->
                 <ResourceDictionary x:Key="Default">
-                    <!-- 表面层级 -->
-                    <SolidColorBrush x:Key="M3SurfaceBrush" Color="#FFFEF7FF"/>
-                    <SolidColorBrush x:Key="M3SurfaceContainerLowestBrush" Color="#FFFFFFFF"/>
-                    <SolidColorBrush x:Key="M3SurfaceContainerLowBrush" Color="#FFF7F2FA"/>
-                    <SolidColorBrush x:Key="M3SurfaceContainerBrush" Color="#FFF3EDF7"/>
-                    <SolidColorBrush x:Key="M3SurfaceContainerHighBrush" Color="#FFECE6F0"/>
-                    <SolidColorBrush x:Key="M3SurfaceContainerHighestBrush" Color="#FFE6E0E9"/>
-                    <SolidColorBrush x:Key="M3OnSurfaceBrush" Color="#FF1D1B20"/>
-                    <SolidColorBrush x:Key="M3OnSurfaceVariantBrush" Color="#FF49454F"/>
-                    <SolidColorBrush x:Key="M3OutlineBrush" Color="#FF79747E"/>
-                    <SolidColorBrush x:Key="M3OutlineVariantBrush" Color="#FFCAC4D0"/>
-                    <!-- 强调色容器 -->
-                    <SolidColorBrush x:Key="M3PrimaryContainerBrush" Color="#FFEADDFF"/>
-                    <SolidColorBrush x:Key="M3OnPrimaryContainerBrush" Color="#FF21005D"/>
-                    <SolidColorBrush x:Key="M3SecondaryContainerBrush" Color="#FFE8DEF8"/>
-                    <SolidColorBrush x:Key="M3OnSecondaryContainerBrush" Color="#FF1D192B"/>
-                    <SolidColorBrush x:Key="M3TertiaryContainerBrush" Color="#FFFFD8E4"/>
-                    <SolidColorBrush x:Key="M3OnTertiaryContainerBrush" Color="#FF31111D"/>
-                    <SolidColorBrush x:Key="M3ErrorBrush" Color="#FFB3261E"/>
-                    <SolidColorBrush x:Key="M3ErrorContainerBrush" Color="#FFF9DEDC"/>
-                    <SolidColorBrush x:Key="M3OnErrorContainerBrush" Color="#FF410E0B"/>
+                    <!-- 岛轮廓（中性色） -->
+                    <SolidColorBrush x:Key="M3IslandBorderBrush" Color="#FFCAC4D0"/>
+                    <!-- 强调色衍生：默认关闭着色（保留 M3E 原版外观），由“跟随主题色”叠加主题启用 -->
+                    <SolidColorBrush x:Key="M3AccentTintBrush" Color="#00000000"/>
+                    <SolidColorBrush x:Key="M3SelectedChipBrush" Color="#FFE8DEF8"/>
 
                     <!-- Expressive：岛与通知遮罩的色调渐变 -->
                     <LinearGradientBrush x:Key="M3IslandBrush" StartPoint="0%,0%" EndPoint="100%,100%">
@@ -114,25 +98,9 @@
 
                 <!-- Material 3 baseline 紫色调 · 深色 -->
                 <ResourceDictionary x:Key="Dark">
-                    <SolidColorBrush x:Key="M3SurfaceBrush" Color="#FF141218"/>
-                    <SolidColorBrush x:Key="M3SurfaceContainerLowestBrush" Color="#FF0F0D13"/>
-                    <SolidColorBrush x:Key="M3SurfaceContainerLowBrush" Color="#FF1D1B20"/>
-                    <SolidColorBrush x:Key="M3SurfaceContainerBrush" Color="#FF211F26"/>
-                    <SolidColorBrush x:Key="M3SurfaceContainerHighBrush" Color="#FF2B2930"/>
-                    <SolidColorBrush x:Key="M3SurfaceContainerHighestBrush" Color="#FF36343B"/>
-                    <SolidColorBrush x:Key="M3OnSurfaceBrush" Color="#FFE6E0E9"/>
-                    <SolidColorBrush x:Key="M3OnSurfaceVariantBrush" Color="#FFCAC4D0"/>
-                    <SolidColorBrush x:Key="M3OutlineBrush" Color="#FF938F99"/>
-                    <SolidColorBrush x:Key="M3OutlineVariantBrush" Color="#FF49454F"/>
-                    <SolidColorBrush x:Key="M3PrimaryContainerBrush" Color="#FF4F378B"/>
-                    <SolidColorBrush x:Key="M3OnPrimaryContainerBrush" Color="#FFEADDFF"/>
-                    <SolidColorBrush x:Key="M3SecondaryContainerBrush" Color="#FF4A4458"/>
-                    <SolidColorBrush x:Key="M3OnSecondaryContainerBrush" Color="#FFE8DEF8"/>
-                    <SolidColorBrush x:Key="M3TertiaryContainerBrush" Color="#FF633B48"/>
-                    <SolidColorBrush x:Key="M3OnTertiaryContainerBrush" Color="#FFFFD8E4"/>
-                    <SolidColorBrush x:Key="M3ErrorBrush" Color="#FFF2B8B5"/>
-                    <SolidColorBrush x:Key="M3ErrorContainerBrush" Color="#FF8C1D18"/>
-                    <SolidColorBrush x:Key="M3OnErrorContainerBrush" Color="#FFF9DEDC"/>
+                    <SolidColorBrush x:Key="M3IslandBorderBrush" Color="#FF49454F"/>
+                    <SolidColorBrush x:Key="M3AccentTintBrush" Color="#00000000"/>
+                    <SolidColorBrush x:Key="M3SelectedChipBrush" Color="#FF4A4458"/>
 
                     <LinearGradientBrush x:Key="M3IslandBrush" StartPoint="0%,0%" EndPoint="100%,100%">
                         <GradientStop Color="#FF23212A" Offset="0"/>
@@ -208,7 +176,7 @@
         </Style.Resources>
         <Setter Property="Opacity" Value="{Binding $self.(ci:MainWindowStylesAssist.BackgroundOpacity), Mode=OneWay}"/>
         <Setter Property="Background" Value="{DynamicResource M3IslandBrush}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineVariantBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource M3IslandBorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="CornerRadius"
                 Value="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=0.4}"/>
@@ -239,7 +207,12 @@
                         <Border x:Name="BackgroundBorder"
                                 Classes="docking line-background"
                                 Width="{Binding BackgroundWidth, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
-                                Height="{DynamicResource IslandContainerHeight}"/>
+                                Height="{DynamicResource IslandContainerHeight}">
+                            <Border x:Name="M3AccentTint"
+                                    Background="{DynamicResource M3AccentTintBrush}"
+                                    CornerRadius="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=0.4}"
+                                    IsVisible="{Binding !$self.(ci:MainWindowStylesAssist.IsCustomBackgroundColorEnabled)}"/>
+                        </Border>
                     </Border>
                     <Border x:Name="BackgroundBorderOverlayMask"
                             Classes="docking primaryColorZone"
@@ -394,7 +367,11 @@
             <Setter Property="ContentTemplate">
                 <DataTemplate>
                     <Panel Margin="-2 0">
-                        <Border Classes="line-background"/>
+                        <Border Classes="line-background">
+                            <Border Background="{DynamicResource M3AccentTintBrush}"
+                                    CornerRadius="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=0.4}"
+                                    IsVisible="{Binding !$self.(ci:MainWindowStylesAssist.IsCustomBackgroundColorEnabled)}"/>
+                        </Border>
                         <Border ClipToBounds="True"
                                 MinWidth="40"
                                 CornerRadius="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=0.4}">
@@ -450,8 +427,7 @@
         <Setter Property="CornerRadius" Value="20"/>
     </Style>
     <Style Selector="controls|MainWindowLine lessons|LessonsListBox ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource M3SecondaryContainerBrush}"/>
-        <Setter Property="TextElement.Foreground" Value="{DynamicResource M3OnSecondaryContainerBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource M3SelectedChipBrush}"/>
         <Setter Property="CornerRadius" Value="20"/>
     </Style>
     <Style Selector="controls|MainWindowLine lessons|LessonsListBox ListBoxItem:selected /template/ Rectangle#SelectionIndicator">

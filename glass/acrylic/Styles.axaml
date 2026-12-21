@@ -1,0 +1,36 @@
+<!--
+  Material Expressive 3 · 亚克力玻璃（叠加主题）
+  需在基础主题 classisland.m3expressive 之后启用。
+  说明：ClassIsland 普通模式下主窗口透明等级为 Transparent（逐像素透明，无系统背景模糊），
+  因此亚克力效果由偏乳白的半透明渐变 + 柔和内发光描边构成，桌面壁纸会透过岛体显示。
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <!-- 亚克力：偏乳白、更均匀的磨砂色调，强调色着色更明显 -->
+                    <LinearGradientBrush x:Key="M3IslandBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#F2FFFFFF" Offset="0"/>
+                        <GradientStop Color="#E0FFFFFF" Offset="0.5"/>
+                        <GradientStop Color="#F2F7F2FA" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3IslandBorderBrush" Color="#E6FFFFFF"/>
+                    <BoxShadows x:Key="M3IslandShadow">0 6 20 0 #1A6750A4, inset 0 1 0 0 #CCFFFFFF</BoxShadows>
+                    <SolidColorBrush x:Key="M3AccentTintBrush" Color="{DynamicResource SystemAccentColor}" Opacity="0.18"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <LinearGradientBrush x:Key="M3IslandBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#F226242C" Offset="0"/>
+                        <GradientStop Color="#E6211F26" Offset="0.5"/>
+                        <GradientStop Color="#F22B2930" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3IslandBorderBrush" Color="#40FFFFFF"/>
+                    <BoxShadows x:Key="M3IslandShadow">0 6 20 0 #55000000, inset 0 1 0 0 #40FFFFFF</BoxShadows>
+                    <SolidColorBrush x:Key="M3AccentTintBrush" Color="{DynamicResource SystemAccentColor}" Opacity="0.24"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+</Styles>
