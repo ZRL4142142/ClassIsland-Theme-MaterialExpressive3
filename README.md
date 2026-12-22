@@ -39,7 +39,7 @@
 - **进度条颜色**：基础主题与「跟随主题色」叠加主题下跟随 ClassIsland 的强调色；启用预设配色叠加主题时使用该预设色，与岛、选中项保持一致。
 - **尊重应用设置**：强调色来源、背景不透明度、自定义背景色 / 前景色、自定义字号等设置都会继续生效。
 
-## 颜色自定义（两种方式，选其一）
+## 颜色自定义（三种方式，选其一）
 
 先启用基础主题 **Material Expressive 3**，再启用下面任意一个**配色叠加主题**（同一个主题系统下启用多个时，后加载的会覆盖先加载的）。
 
@@ -63,6 +63,29 @@
 > 方式 B 的颜色取自 FluentAvalonia 的 `SystemAccentColor*` 调色；对极亮 / 极暗的强调色，
 > 遮罩与选中项的文字对比度无法在纯 XAML 中自动计算，可能不如预设配色稳妥。
 > 若文字不易辨认，换用预设配色或关闭该叠加主题即可回到 M3E 原版紫色。
+
+### 方式 C：任意颜色 → 生成自己的配色主题
+
+预设配色（紫/蓝/绿/橙/粉）是固定色；想用任意颜色又想要“生成好的配色主题”，
+可以用自带工具 `palettes/tools/make_palette.py`（只需 Python 3，无需安装依赖）：
+
+```bash
+python palettes/tools/make_palette.py --color "#00897B" --name "青" --slug teal --out ./dist --zip
+```
+
+生成的内容：
+
+- 一个完整的配色叠加主题 `classisland.m3expressive.palette.teal`（zip：`classisland.m3expressive.palette.teal.zip`）
+- 由主色自动派生的浅色 / 深色调，并重新计算通知遮罩文字、强调色文字、强调色上文字的颜色
+- 按 WCAG AA（≥4.5:1）校验文字对比度，不达标会直接报错并提示
+- 同时覆盖强调色画刷与 `ProgressBarForeground`，岛着色、选中项、进度条颜色统一
+
+生成的 zip 放进 `Cache/ThemePackages/` 重启安装，在主题列表里会以
+**M3 Expressive · 青色配色** 出现；先启用基础主题 Material Expressive 3，再启用它。
+预设配色的 `Styles.axaml` 头部也注明了这个工具，直接改里面的颜色值同样可行。
+
+> 想“开任意颜色主题后还能在 ClassIsland 设置里实时改色”，用 **方式 B（跟随主题色）**：
+> 预设配色 / 方式 C 生成的主题是固定色，不会随强调色变化。
 
 ## 玻璃背景（叠加主题「液态玻璃」/「亚克力玻璃」）
 
@@ -141,11 +164,15 @@
 │   ├── manifest.yml
 │   ├── Styles.axaml
 │   └── banner.png
-├── palettes/                   5 个预设配色叠加主题
+├── palettes/                   5 个预设配色叠加主题 + 自定义配色生成工具
 │   ├── purple/  ├── blue/  ├── green/  ├── orange/  └── pink/
 │   │   ├── manifest.yml
 │   │   ├── Styles.axaml
 │   │   └── banner.png
+│   └── tools/
+│       ├── make_palette.py     任意颜色生成配色叠加主题
+│       └── banner-template.png
+├── promo/                      宣传素材与演示配置（片头/片尾/封面/8 张分镜/演示脚本）
 └── glass/
     ├── liquid/                 「液态玻璃」叠加主题
     │   ├── manifest.yml
@@ -189,6 +216,8 @@ done
 
 ## 变更记录
 
+- **v2.1.2.0**：新增自定义配色生成工具 `palettes/tools/make_palette.py`——输入任意主色即可生成配色叠加主题
+  （含浅/深色调派生、WCAG AA 文字对比度校验、`ProgressBarForeground` 覆盖），无需再局限于 5 个预设色。
 - **v2.1.1.0**：修复进度条前景色未跟随「跟随主题色」与预设配色变化的问题（补上 `ProgressBarForeground` 覆盖）；
   基础主题与「跟随主题色」下进度条跟随 ClassIsland 强调色，预设配色下使用预设色。
 - **v2.1.0.0**：新增 5 个预设配色叠加主题（紫 / 蓝 / 绿 / 橙 / 粉，文字对比度按 WCAG AA 校验）；

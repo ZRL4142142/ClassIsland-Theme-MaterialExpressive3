@@ -3,6 +3,7 @@
   需在基础主题 classisland.m3expressive 之后启用。
   固定使用 粉色（#C2185B）配色，并同步调整强调色画刷，使进度条、选中项与岛着色一致。
   文字色对比度已按 WCAG AA（≥4.5:1）校验。
+  想换成自己的颜色：运行 palettes/tools/make_palette.py --color "#你的颜色" 生成自定义配色主题。
 -->
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
