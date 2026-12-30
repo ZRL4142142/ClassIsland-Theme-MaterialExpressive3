@@ -1,0 +1,8 @@
+id: classisland.m3expressive.springfestival
+name: M3 Expressive · 春节特别版（预览）
+description: 2027 春节预览版叠加主题：中国红 × 亮金配色——宣纸暖白 / 绛红夜色岛体、金红渐变描边、金杏桃通知遮罩；文字对比度按 WCAG AA 校验。版本号 20270206rc（按春节日期命名，rc 为预览后缀）。需先启用 Material Expressive 3 基础主题，并在其后加载。
+version: 20270206rc
+author: ZRL4142142
+url: https://github.com/ZRL4142142/ClassIsland-Theme-MaterialExpressive3
+banner: banner.png
+verticalSafeAreaPx: 0
