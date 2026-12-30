@@ -23,6 +23,7 @@
 | **M3 Expressive · 粉色配色**（叠加） | `classisland.m3expressive.palette.pink.zip` | 固定粉色配色（#C2185B） |
 | **M3 Expressive · 液态玻璃**（叠加） | `classisland.m3expressive.liquid.zip` | 把岛背景换成通透的液态玻璃（高光渐变 + 内发光描边） |
 | **M3 Expressive · 亚克力玻璃**（叠加） | `classisland.m3expressive.acrylic.zip` | 把岛背景换成偏乳白的磨砂亚克力玻璃 |
+| **M3 Expressive · 元旦特别版**（叠加，版本号 `20270101`） | `classisland.m3expressive.newyear.zip` | 2027 元旦限定：朱红 × 鎏金配色、金边岛体与金红通知遮罩 |
 
 > **保留 M3E 原版外观**：基础主题 `classisland.m3expressive` 的 id、名称与紫色调外观保持不变；
 > 「跟随主题色」和玻璃效果都是独立的叠加主题，**只有在你启用它们时才会生效**。
@@ -99,6 +100,18 @@ python palettes/tools/make_palette.py --color "#00897B" --name "青" --slug teal
   主题无法修改窗口的透明等级，这一点受应用限制。
 - 启用多个叠加主题时，加载顺序以主题页的排序为准：**基础主题必须在最前**，
   颜色 / 玻璃叠加主题放在其后（后加载的会覆盖先加载的）。
+
+## 元旦特别版（2027 限定）
+
+限定叠加主题 `classisland.m3expressive.newyear`，版本号按日期命名为 **20270101**（仅这一版用日期命名）。
+
+- **朱红 × 鎏金**：浅色为暖米白岛体 + 鎏金渐变描边 + 红金柔光投影，深色为暖褐夜色岛体 + 鎏金边。
+- **金红通知遮罩**：浅色 `金 → 桃 → 玫`，深色 `深红 → 暗朱 → 琥珀`，文字对比度 ≥ 5.8:1。
+- **金色进度条**：浅色用朱红 `#C1192B`，深色用鎏金 `#E8C46A`；选中项为朱红胶囊。
+- 全站 Fluent 表面色一并替换为暖色系，设置页与弹出层同样保持元旦氛围。
+- 文字对比度按 WCAG AA（≥4.5:1）校验：浅色遮罩文字 ≥ 9.6:1，深色 ≥ 5.8:1，强调色上文字 ≥ 6.1:1。
+
+启用方式：先启用基础主题 **Material Expressive 3**，再启用 **M3 Expressive · 元旦特别版**（在其后加载）。
 
 ## 兼容性
 
@@ -182,6 +195,11 @@ python palettes/tools/make_palette.py --color "#00897B" --name "青" --slug teal
         ├── manifest.yml
         ├── Styles.axaml
         └── banner.png
+├── special/
+│   └── newyear/                「元旦特别版」限定叠加主题（版本号 20270101）
+│       ├── manifest.yml
+│       ├── Styles.axaml
+│       └── banner.png
 ```
 
 ## 打包
@@ -198,6 +216,8 @@ for p in purple blue green orange pink; do
 done
 (cd glass/liquid && zip ../../classisland.m3expressive.liquid.zip manifest.yml Styles.axaml banner.png)
 (cd glass/acrylic && zip ../../classisland.m3expressive.acrylic.zip manifest.yml Styles.axaml banner.png)
+# 元旦特别版（2027 限定）
+(cd special/newyear && zip ../../classisland.m3expressive.newyear.zip manifest.yml Styles.axaml banner.png)
 ```
 
 这与 ClassIsland「打包主题」功能以及主题市场下载包的结构一致。
@@ -216,6 +236,8 @@ done
 
 ## 变更记录
 
+- **v20270101（元旦特别版）**：新增 2027 元旦限定叠加主题「M3 Expressive · 元旦特别版」——朱红 × 鎏金配色、
+  鎏金渐变描边、暖色 Fluent 表面、金红通知遮罩与金色进度条；本版为限定版，版本号按日期命名。
 - **v2.1.2.0**：新增自定义配色生成工具 `palettes/tools/make_palette.py`——输入任意主色即可生成配色叠加主题
   （含浅/深色调派生、WCAG AA 文字对比度校验、`ProgressBarForeground` 覆盖），无需再局限于 5 个预设色。
 - **v2.1.1.0**：修复进度条前景色未跟随「跟随主题色」与预设配色变化的问题（补上 `ProgressBarForeground` 覆盖）；

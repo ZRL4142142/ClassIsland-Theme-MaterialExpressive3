@@ -1,0 +1,8 @@
+id: classisland.m3expressive.newyear
+name: M3 Expressive · 元旦特别版
+description: 2027 元旦限定叠加主题：朱红 × 鎏金配色——暖米白 / 暖褐夜色岛体、鎏金渐变描边与柔光、金红通知遮罩、金色进度条；文字对比度按 WCAG AA 校验。需先启用 Material Expressive 3 基础主题，并在其后加载。
+version: 20270101
+author: ZRL4142142
+url: https://github.com/ZRL4142142/ClassIsland-Theme-MaterialExpressive3
+banner: banner.png
+verticalSafeAreaPx: 0

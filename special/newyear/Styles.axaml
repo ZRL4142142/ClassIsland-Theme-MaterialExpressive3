@@ -1,0 +1,210 @@
+<!--
+  Material Expressive 3 · 元旦特别版（限定叠加主题）
+  需在基础主题 classisland.m3expressive 之后启用。
+
+  配色：朱红 #C1192B × 鎏金 #E8C46A
+  - 浅色：暖米白岛体 + 金边渐变 + 红金柔和投影，朱红强调色
+  - 深色：暖褐夜色岛体 + 鎏金边，金色强调色与进度条
+  - 通知遮罩：金 → 桃 → 玫 的渐变（深色为 深红 → 暗朱 → 琥珀）
+
+  文字色对比度已按 WCAG AA（≥4.5:1）校验：
+  浅色遮罩文字 ≥ 9.6:1，深色遮罩文字 ≥ 5.8:1，强调色上文字 ≥ 6.1:1。
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <!-- 元旦 · 朱红鎏金 · 浅色 -->
+                <ResourceDictionary x:Key="Default">
+                    <Color x:Key="SystemAccentColor">#C1192B</Color>
+                    <Color x:Key="SystemAccentColorLight1">#D25966</Color>
+                    <Color x:Key="SystemAccentColorLight2">#E398A0</Color>
+                    <Color x:Key="SystemAccentColorLight3">#F3D1D5</Color>
+                    <Color x:Key="SystemAccentColorDark1">#971422</Color>
+                    <Color x:Key="SystemAccentColorDark2">#6A0E18</Color>
+                    <Color x:Key="SystemAccentColorDark3">#44090F</Color>
+
+                    <!-- 岛：鎏金渐变描边 + 暖米白渐变 + 红金柔光 -->
+                    <LinearGradientBrush x:Key="M3IslandBorderBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#F6E0B6" Offset="0"/>
+                        <GradientStop Color="#D9A85A" Offset="0.5"/>
+                        <GradientStop Color="#F0D29B" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3AccentTintBrush" Color="#E0A93B" Opacity="0.10"/>
+                    <SolidColorBrush x:Key="M3SelectedChipBrush" Color="#C1192B" Opacity="0.16"/>
+                    <LinearGradientBrush x:Key="M3IslandBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#FFFFFAF3" Offset="0"/>
+                        <GradientStop Color="#FFFFF2E4" Offset="0.5"/>
+                        <GradientStop Color="#FFFFEAE0" Offset="1"/>
+                    </LinearGradientBrush>
+                    <LinearGradientBrush x:Key="M3AlertBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#FFE4AC" Offset="0"/>
+                        <GradientStop Color="#FFCBAA" Offset="0.55"/>
+                        <GradientStop Color="#FFB3AB" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3OnAlertBrush" Color="#3C1010"/>
+                    <BoxShadows x:Key="M3IslandShadow">0 8 24 0 #3DC1192B, inset 0 1 0 0 #99FFFFFF</BoxShadows>
+
+                    <!-- 暖色表面 -->
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#FFFFF8F2"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="#FFFDF0E7"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorTertiaryBrush" Color="#FFF7E8DD"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorQuarternaryBrush" Color="#FFF2E0D3"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorBaseAltBrush" Color="#FFFFF4EC"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorContentScrollBarBackgroundBrush" Color="#FFFDF0E7"/>
+                    <SolidColorBrush x:Key="LayerFillColorDefaultBrush" Color="#FFFFF4EC"/>
+                    <SolidColorBrush x:Key="LayerFillColorAltBrush" Color="#FFF7E8DD"/>
+                    <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FFFFF4EC"/>
+                    <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FFF7E8DD"/>
+                    <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#FFF5E5D8"/>
+                    <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#FFFDF0E7"/>
+                    <SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="#FFFFF4EC"/>
+                    <SolidColorBrush x:Key="ControlFillColorDisabledBrush" Color="#1F2B1A16"/>
+                    <SolidColorBrush x:Key="ControlFillColorTransparentBrush" Color="#00000000"/>
+                    <SolidColorBrush x:Key="ControlFillColorInputActiveBrush" Color="#FFEFDBCB"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorSecondaryBrush" Color="#0F2B1A16"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorTertiaryBrush" Color="#142B1A16"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorQuarternaryBrush" Color="#1F2B1A16"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorDisabledBrush" Color="#00000000"/>
+                    <SolidColorBrush x:Key="ControlStrongFillColorDefaultBrush" Color="#FF5A4036"/>
+                    <SolidColorBrush x:Key="ControlStrongFillColorDisabledBrush" Color="#612B1A16"/>
+                    <SolidColorBrush x:Key="ControlSolidFillColorDefaultBrush" Color="#FFEFDBCB"/>
+                    <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#FFE0C7B4"/>
+                    <SolidColorBrush x:Key="ControlStrokeColorSecondaryBrush" Color="#FFE0C7B4"/>
+                    <SolidColorBrush x:Key="ControlElevationBorderBrush" Color="#FFE0C7B4"/>
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#FFE0C7B4"/>
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultSolidBrush" Color="#FFE0C7B4"/>
+                    <SolidColorBrush x:Key="ControlStrongStrokeColorDefaultBrush" Color="#FF9C8275"/>
+                    <SolidColorBrush x:Key="ControlStrongStrokeColorDisabledBrush" Color="#1F2B1A16"/>
+                    <SolidColorBrush x:Key="DividerStrokeColorDefaultBrush" Color="#FFE0C7B4"/>
+                    <SolidColorBrush x:Key="SurfaceStrokeColorDefaultBrush" Color="#FFE0C7B4"/>
+                    <SolidColorBrush x:Key="SurfaceStrokeColorFlyoutBrush" Color="#FFE0C7B4"/>
+                    <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FF2B1A16"/>
+                    <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#FF6B4F45"/>
+                    <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#FF876A5E"/>
+                    <SolidColorBrush x:Key="TextFillColorDisabledBrush" Color="#612B1A16"/>
+                    <SolidColorBrush x:Key="TextFillColorInformativeSecondaryBrush" Color="#BF6B4F45"/>
+                    <SolidColorBrush x:Key="SystemFillColorSolidNeutralBackgroundBrush" Color="#FFF7E8DD"/>
+                    <SolidColorBrush x:Key="SystemFillColorCriticalBrush" Color="#FFB3261E"/>
+                    <SolidColorBrush x:Key="SystemFillColorCriticalBackgroundBrush" Color="#FFF9DEDC"/>
+                    <SolidColorBrush x:Key="ListViewItemBackground" Color="#00000000"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#142B1A16"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#1F2B1A16"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#C1192B" Opacity="0.16"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#C1192B" Opacity="0.22"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#C1192B" Opacity="0.28"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPointerOverBrush" Color="#FFC1192B"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPressedBrush" Color="#FFC1192B"/>
+
+                    <!-- 强调色画刷：朱红 -->
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FFC1192B"/>
+                    <SolidColorBrush x:Key="ProgressBarForeground" Color="#FFC1192B"/>
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#FF971422"/>
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#FF6A0E18"/>
+                    <SolidColorBrush x:Key="AccentFillColorDisabledBrush" Color="#66C1192B"/>
+                    <SolidColorBrush x:Key="AccentFillColorSelectedTextBackgroundBrush" Color="#4DC1192B"/>
+                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FF8E1420"/>
+                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FF8E1420"/>
+                    <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#FF8E1420"/>
+                    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FFFFFFFF"/>
+                    <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#FFFFFFFF"/>
+                </ResourceDictionary>
+
+                <!-- 元旦 · 朱红鎏金 · 深色 -->
+                <ResourceDictionary x:Key="Dark">
+                    <Color x:Key="SystemAccentColor">#E8C46A</Color>
+                    <Color x:Key="SystemAccentColorLight1">#EED594</Color>
+                    <Color x:Key="SystemAccentColorLight2">#F5E4BC</Color>
+                    <Color x:Key="SystemAccentColorLight3">#FAF3E1</Color>
+                    <Color x:Key="SystemAccentColorDark1">#B59953</Color>
+                    <Color x:Key="SystemAccentColorDark2">#806C3A</Color>
+                    <Color x:Key="SystemAccentColorDark3">#514525</Color>
+
+                    <LinearGradientBrush x:Key="M3IslandBorderBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#6E5430" Offset="0"/>
+                        <GradientStop Color="#C9A45C" Offset="0.5"/>
+                        <GradientStop Color="#8A6A3C" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3AccentTintBrush" Color="#E8C46A" Opacity="0.14"/>
+                    <SolidColorBrush x:Key="M3SelectedChipBrush" Color="#C1192B" Opacity="0.30"/>
+                    <LinearGradientBrush x:Key="M3IslandBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#FF2B1A15" Offset="0"/>
+                        <GradientStop Color="#FF2F1D18" Offset="0.5"/>
+                        <GradientStop Color="#FF38231C" Offset="1"/>
+                    </LinearGradientBrush>
+                    <LinearGradientBrush x:Key="M3AlertBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#FF5D1414" Offset="0"/>
+                        <GradientStop Color="#FF7E241A" Offset="0.55"/>
+                        <GradientStop Color="#FF7A5216" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="M3OnAlertBrush" Color="#FFFFE9C4"/>
+                    <BoxShadows x:Key="M3IslandShadow">0 8 24 0 #66000000, inset 0 1 0 0 #40FFD9A0</BoxShadows>
+
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#FF17110F"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="#FF221815"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorTertiaryBrush" Color="#FF2B1D18"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorQuarternaryBrush" Color="#FF36251F"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorBaseAltBrush" Color="#FF1E1512"/>
+                    <SolidColorBrush x:Key="SolidBackgroundFillColorContentScrollBarBackgroundBrush" Color="#FF221815"/>
+                    <SolidColorBrush x:Key="LayerFillColorDefaultBrush" Color="#FF1E1512"/>
+                    <SolidColorBrush x:Key="LayerFillColorAltBrush" Color="#FF2B1D18"/>
+                    <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FF1E1512"/>
+                    <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FF2B1D18"/>
+                    <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#FF2B1D18"/>
+                    <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#FF221815"/>
+                    <SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="#FF1E1512"/>
+                    <SolidColorBrush x:Key="ControlFillColorDisabledBrush" Color="#1FF5E6DC"/>
+                    <SolidColorBrush x:Key="ControlFillColorTransparentBrush" Color="#00000000"/>
+                    <SolidColorBrush x:Key="ControlFillColorInputActiveBrush" Color="#FF38261F"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorSecondaryBrush" Color="#14F5E6DC"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorTertiaryBrush" Color="#1FF5E6DC"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorQuarternaryBrush" Color="#2EF5E6DC"/>
+                    <SolidColorBrush x:Key="ControlAltFillColorDisabledBrush" Color="#00000000"/>
+                    <SolidColorBrush x:Key="ControlStrongFillColorDefaultBrush" Color="#FFD8C2B4"/>
+                    <SolidColorBrush x:Key="ControlStrongFillColorDisabledBrush" Color="#61F5E6DC"/>
+                    <SolidColorBrush x:Key="ControlSolidFillColorDefaultBrush" Color="#FF3A2820"/>
+                    <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#FF4E3A32"/>
+                    <SolidColorBrush x:Key="ControlStrokeColorSecondaryBrush" Color="#FF4E3A32"/>
+                    <SolidColorBrush x:Key="ControlElevationBorderBrush" Color="#FF4E3A32"/>
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#FF4E3A32"/>
+                    <SolidColorBrush x:Key="CardStrokeColorDefaultSolidBrush" Color="#FF4E3A32"/>
+                    <SolidColorBrush x:Key="ControlStrongStrokeColorDefaultBrush" Color="#FFA88E7E"/>
+                    <SolidColorBrush x:Key="ControlStrongStrokeColorDisabledBrush" Color="#1FF5E6DC"/>
+                    <SolidColorBrush x:Key="DividerStrokeColorDefaultBrush" Color="#FF4E3A32"/>
+                    <SolidColorBrush x:Key="SurfaceStrokeColorDefaultBrush" Color="#FF4E3A32"/>
+                    <SolidColorBrush x:Key="SurfaceStrokeColorFlyoutBrush" Color="#FF4E3A32"/>
+                    <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FFF5E6DC"/>
+                    <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#FFD8C2B4"/>
+                    <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#FFB39A8B"/>
+                    <SolidColorBrush x:Key="TextFillColorDisabledBrush" Color="#61F5E6DC"/>
+                    <SolidColorBrush x:Key="TextFillColorInformativeSecondaryBrush" Color="#BFD8C2B4"/>
+                    <SolidColorBrush x:Key="SystemFillColorSolidNeutralBackgroundBrush" Color="#FF2B1D18"/>
+                    <SolidColorBrush x:Key="SystemFillColorCriticalBrush" Color="#FFFFB4AB"/>
+                    <SolidColorBrush x:Key="SystemFillColorCriticalBackgroundBrush" Color="#FF8C1D18"/>
+                    <SolidColorBrush x:Key="ListViewItemBackground" Color="#00000000"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#14F5E6DC"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#1FF5E6DC"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#C1192B" Opacity="0.28"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#C1192B" Opacity="0.34"/>
+                    <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#C1192B" Opacity="0.40"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPointerOverBrush" Color="#FFE8C46A"/>
+                    <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPressedBrush" Color="#FFE8C46A"/>
+
+                    <!-- 强调色画刷：鎏金 -->
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FFF2D896"/>
+                    <SolidColorBrush x:Key="ProgressBarForeground" Color="#FFE8C46A"/>
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#FFF5E4BC"/>
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#FFE8C46A"/>
+                    <SolidColorBrush x:Key="AccentFillColorDisabledBrush" Color="#66F2D896"/>
+                    <SolidColorBrush x:Key="AccentFillColorSelectedTextBackgroundBrush" Color="#4DC1192B"/>
+                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FFFFD9A0"/>
+                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FFFFD9A0"/>
+                    <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#FFFFD9A0"/>
+                    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FF3A2600"/>
+                    <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#FF3A2600"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+</Styles>
